@@ -111,6 +111,56 @@ button{font:inherit;color:inherit}
   stroke-width:1.8;color:var(--tekstFlauw)}
 .zoek input{padding-left:36px}
 
+/* ---- Filteren naast de zoekbalk ----------------------------------------
+   Drie smalle keuzelijstjes die samen op één regel passen; op een telefoon
+   wikkelen ze netjes door. Een gezet filter krijgt kleur, zodat je in één
+   oogopslag ziet dat je niet alles voor je hebt. */
+.filterbalk{display:flex;flex-wrap:wrap;gap:8px;margin:0 18px 12px;flex:0 0 auto}
+.filterbalk .filterkeuze{width:auto;flex:1 1 104px;min-width:0;min-height:40px;
+  padding:8px 30px 8px 12px;font-size:.88rem;background:var(--kaart);
+  border:1px solid var(--rand);border-radius:999px;color:var(--tekstFlauw);
+  appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 9px center;background-size:14px}
+.filterbalk .filterkeuze.gezet{color:var(--tekst);font-weight:600;
+  border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime)}
+.filterbalk .filterwis{width:auto;flex:0 0 auto;min-height:40px;padding:8px 14px;
+  font-size:.88rem;font-weight:600;background:transparent;border:1px solid var(--rand);
+  border-radius:999px;color:var(--tekstFlauw);cursor:pointer}
+.filterbalk .filterwis:hover{color:var(--tekst);border-color:var(--tekstFlauw)}
+
+/* Dagkopje in de historie: scheidt de dagen zonder een zware tussenbalk. */
+.hisdag{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  padding:16px 18px 6px;border-top:1px solid var(--rand)}
+.hisdag:first-child{border-top:0;padding-top:6px}
+
+/* Het vinkje na een boeking: groot genoeg om vanaf de cabine te zien,
+   verdwijnt vanzelf. */
+.gelukt{background:var(--paneel);border:1px solid var(--randSterk);border-radius:var(--r-groot);
+  padding:30px 26px 26px;max-width:340px;width:calc(100% - 40px);text-align:center;cursor:pointer;
+  box-shadow:0 18px 50px rgba(0,0,0,.35);animation:geluktIn .22s ease-out}
+.gelukt .vinkbol{width:66px;height:66px;border-radius:50%;background:var(--lime);color:var(--opLime);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.gelukt .vinkbol svg{width:34px;height:34px;stroke-width:3}
+.gelukt h2{font-size:1.24rem;font-weight:700;margin-bottom:12px}
+.gelukt .wat{background:var(--kaart);border-radius:var(--r-mid);padding:11px 14px;margin-bottom:10px;
+  font-size:.95rem;line-height:1.45}
+.gelukt .wat b{display:block;font-size:1.3rem;margin-bottom:2px}
+@keyframes geluktIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.gelukt{animation:none}}
+
+/* Kleine terugknop onder een veld dat je zelf aan het typen bent. */
+.kiesterug{width:auto;min-height:0;margin-top:6px;padding:0;border:0;background:none;
+  font:inherit;font-size:.78rem;color:var(--tekstFlauw);text-decoration:underline;cursor:pointer}
+.kiesterug:hover{color:var(--tekst)}
+/* Kleuren die je al hebt, als knopjes onder het kleurveld. */
+.kleurknoppen{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:-4px 0 14px}
+.kleurknoppen>.klein{width:100%;margin-bottom:2px}
+.kleurknop{width:auto;min-height:36px;display:inline-flex;align-items:center;gap:6px;
+  padding:6px 12px;font-size:.84rem;background:var(--kaart);border:1px solid var(--rand);
+  border-radius:999px;color:var(--tekst);cursor:pointer}
+.kleurknop.actief{border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime);font-weight:600}
+
 input,select,textarea{width:100%;min-height:44px;padding:10px 13px;font:inherit;color:var(--tekst);
   background:var(--kaart);border:1px solid transparent;border-radius:var(--r-klein)}
 input::placeholder{color:var(--tekstFlauw)}
@@ -316,8 +366,15 @@ body.licht .merkje.lime{background:var(--limeZacht);color:var(--limeTekst)}
 .hoeveelheid .midden{background:var(--kaart);border:1px solid var(--rand);border-radius:99px;
   padding:7px 13px;font-size:.76rem;font-weight:700;white-space:nowrap}
 
-.vakken{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 18px 18px}
+/* Twee vakken naast elkaar, maar ze moeten kunnen krimpen: op een smal
+   detailpaneel (iPad liggend) past een lange kop als "ELŐZMÉNYEK" anders niet
+   en liep het vak buiten beeld. */
+.vakken{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;padding:14px 18px 18px}
+.vakken>*{min-width:0}
 .vak{background:var(--kaart);border-radius:var(--r-mid);padding:15px}
+/* Eén lang woord in een artikelnaam (Hongaars, Roemeens) mag afbreken in
+   plaats van over de rand te lopen. */
+.rij b,.kieslijst b{overflow-wrap:break-word;min-width:0}
 .vak h4{margin-bottom:12px}
 .uitklap{padding:0}
 .uitklap>summary{list-style:none;cursor:pointer;padding:15px;display:flex;align-items:center;gap:9px;
@@ -643,6 +700,9 @@ const PADEN={
   oogdicht:'<path d="M10.6 6.2A9.8 9.8 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-3 3.6"/><path d="M6.5 7.9A16.6 16.6 0 0 0 2 12s3.6 6 10 6a9.6 9.6 0 0 0 3.9-.8"/><path d="M3 3l18 18"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
   potlood:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
   bericht:'<path d="M18 8.5a6 6 0 1 0-12 0c0 6-2.2 7.5-2.2 7.5h16.4S18 14.5 18 8.5"/><path d="M13.7 19.5a2 2 0 0 1-3.4 0"/>',
+  klok:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  vink:'<path d="M20 6 9 17l-5-5"/>',
+  trechter:'<path d="M3 4h18l-7 8v6l-4 2v-8Z"/>',
   voorraad:'<path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/>',
   boeken:'<path d="M3 7.5V5.5A2.5 2.5 0 0 1 5.5 3h2"/><path d="M16.5 3h2A2.5 2.5 0 0 1 21 5.5v2"/><path d="M21 16.5v2a2.5 2.5 0 0 1-2.5 2.5h-2"/><path d="M7.5 21h-2A2.5 2.5 0 0 1 3 18.5v-2"/><path d="M3 12h18"/>',
   labels:'<path d="M20.6 13.4 12 22l-9-9V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.8" cy="7.8" r="1.4"/>',
@@ -901,7 +961,7 @@ const TALEN={nl:"Nederlands",en:"English",hu:"Magyar",ro:"Română"};
 
 const TEKST={
 nl:{
- voorraad:"Voorraad", ov_tabblad:"Overzicht uitdraaien", ov_uitleg:"Kies een overzicht, zet de filters zoals je het hebben wilt en download een Excel-bestand. In Excel zit boven elke kolom ook nog een filterknop, en de titelbalk blijft staan bij het scrollen. Artikeloverzichten krijgen een tabblad per afdeling; totaaloverzichten staan op één blad.", ov_voorraad:"Voorraad nu", ov_bestellen:"Te bestellen", ov_verbruik:"Verbruik", ov_merk:"Per merk", ov_kleur:"Per kleur", ov_boekingen:"Alle boekingen", ov_voorraad_uitleg:"Alles wat er nu ligt, met voorraad, verpakkingsgrootte en hoeveel hele verpakkingen dat is. Handig om te zien waar je op losse dozen zit en waar op pallets.", ov_bestellen_uitleg:"Alleen standaardartikelen die onder hun minimum staan, met het tekort en hoeveel je moet bijbestellen om weer op het maximum te komen — in eenheden én in hele verpakkingen.", ov_verbruik_uitleg:"Hoeveel er in de gekozen periode in en uit is gegaan, per artikel, de meest gebruikte bovenaan. Dit is het overzicht om op te zien waarvan het loont om groter in te kopen.", ov_merk_uitleg:"Totalen per merk: hoeveel artikelen, hoeveel er ligt en hoeveel er in de periode is verbruikt.", ov_kleur_uitleg:"Totalen per kleur, of per categorie in het magazijn. Zo zie je welke kleuren het hardst gaan.", ov_boekingen_uitleg:"Elke in- en uitboeking los, met datum, tijd, aantal en de stand erna. De ruwe gegevens, om zelf mee te rekenen.", ov_afdelingen:"Afdelingen", ov_alleafdelingen:"Alle afdelingen", ov_welkoverzicht:"Welk overzicht", ov_filters:"Filters", ov_resultaat:"Resultaat", ov_alle:"Alle", ov_minaantal:"Minimaal in huis", ov_minaantaltip:"Bijvoorbeeld 20", ov_van:"Van", ov_tot:"Tot", ov_week:"Week", ov_maand:"Maand", ov_kwartaal:"Kwartaal", ov_jaar:"Jaar", ov_altijd:"Alles", ov_alleenvoorraad:"Alleen wat er ligt", ov_alleenstandaard:"Alleen standaardartikelen", ov_alleenbeweging:"Alleen met beweging", ov_ookinactief:"Ook artikelen die niet meer gebruikt worden", ov_regels:"regels", ov_tabbladen:"tabbladen", ov_voorbeeldsub:"De eerste vijf regels en vijf kolommen; in het bestand staat alles.", ov_downloaden:"Excel downloaden", ov_excelsub:"Het bestand wordt op je apparaat opgeslagen en kan daarna gewoon gemaild worden.", ov_klaar:"Overzicht gemaakt, {n} regels", ov_geenregels:"Geen regels om uit te draaien", ov_misgegaan:"Het maken van het bestand is misgegaan", ov_code:"Artikelcode", ov_ralnaam:"Kleurnaam", ov_type:"Type", ov_glans:"Glans", ov_eenheid:"Eenheid", ov_perverpakking:"Per verpakking", ov_verpakkingen:"Verpakkingen", ov_minimum:"Minimum", ov_maximum:"Maximum", ov_tekort:"Tekort", ov_bestellentot:"Bijbestellen", ov_dozenbestellen:"Verpakkingen bestellen", ov_standaard:"Standaard", ov_barcode:"Barcode", ov_laatsteboeking:"Laatste boeking", ov_ingeboekt:"Ingeboekt", ov_uitgeboekt:"Uitgeboekt", ov_netto:"Netto", ov_boekingen2:"Boekingen", ov_aantalartikelen:"Aantal artikelen", ov_geenmerk:"(geen merk)", ov_geenkleur:"(geen kleur)", ov_permerk:"Per merk", ov_perkleur:"Per kleur", ov_datum:"Datum", ov_tijd:"Tijd", ov_inuit:"In of uit", ov_aantal:"Aantal", ov_standna:"Stand erna", ov_dozen:"Dozen", ov_opmerking:"Opmerking", ov_in:"In", ov_uit:"Uit", ja:"Ja", nee:"Nee", recht_overzicht:"Overzichten uitdraaien", rechtuit_overzicht:"Excel-overzichten van de voorraad maken", wwkop:"Wachtwoorden", wwuitleg:"De standaardwachtwoorden staan in het bestand zelf en zijn dus leesbaar voor iedereen die de pagina opvraagt. Stel je hier een eigen wachtwoord in, dan staat dat alleen in jullie database en werkt het standaardwachtwoord niet meer voor dat account. Let op: een nieuw apparaat dat nog nooit verbonden is geweest kent alleen de standaardwachtwoorden — dat is de enige manier om een toestel op te starten. Verlies je het beheerderswachtwoord, dan kom je er alleen via een herstelpunt of een back-up weer in.", wweigen:"eigen wachtwoord", wwvast:"standaard", wwnieuw:"Nieuw wachtwoord", wwnieuwtip:"Minimaal 4 tekens", wwtoon:"Wachtwoorden tonen", wwverberg:"Wachtwoorden verbergen", wwleeg:"Vul een wachtwoord in", wwkort:"Minimaal 4 tekens", wwdubbel:"Dat wachtwoord is al van een ander account", wwklaar:"Wachtwoord van {a} gewijzigd", wwterug:"{a} gebruikt weer het standaardwachtwoord", wwadminvraag:"Je verandert het wachtwoord van de beheerder. Raak je het kwijt, dan kom je er alleen nog in via een herstelpunt of een back-up. Doorgaan?", wijzigen:"Wijzigen", sluiten:"Sluiten", vbkop:"Voorbeelddata opruimen", vbuitleg:"In een eerdere versie zat een knop om een voorbeeldlijst in te laden. Die knop is er niet meer, maar wat er ooit mee is ingeladen staat er nog. Hier haal je die artikelen er gericht uit. Alles wat jij zelf hebt ingevoerd blijft staan, en artikelen met voorraad of met boekingen blijven ook staan — die beoordeel je liever zelf. Er wordt eerst een herstelpunt gemaakt.", vbgevonden:"{n} voorbeeldartikelen", vbblijft:"{n} met voorraad", vbopruimen:"Opruimen", vbvraag:"{n} voorbeeldartikelen bij {afd} worden verwijderd, met hun boekingen; {m} daarvan hebben voorraad. Er wordt eerst een herstelpunt gemaakt. Bijvoorbeeld:", vbklaar:"{n} voorbeeldartikelen opgeruimd", vertalen:"Omschrijvingen vertalen", vertaaluitleg:"Omschrijvingen van magazijnartikelen staan in het Nederlands in de database — dat is ook wat er op de bestelmail naar de leverancier komt. Op het scherm worden ze vertaald. Bekende woorden en RAL-kleuren gaan vanzelf; een nieuw woord wordt één keer opgehaald en daarna bewaard, ook voor de anderen. Lukt dat niet, dan blijft het Nederlands staan.", vertalenauto:"Nieuwe woorden automatisch ophalen", vertalenautosub:"Alleen voor woorden die de app nog niet kent. Er wordt niets anders verstuurd dan dat ene woord.", vertaaltesten:"Vertaler testen", vertaaltestbezig:"Even proberen…", vertaaltestok:"De vertaler werkt", vertaaltestfout:"De vertaler is nu niet bereikbaar. De app werkt gewoon door; omschrijvingen die hij nog niet kent blijven in het Nederlands staan.", vertaalaantal:"Zelf opgehaald of verbeterd: {n}", vertaling:"Vertaling", vertalingsub:"Leeg laten is prima. Wat je hier invult geldt voor elk artikel met dezelfde omschrijving.", uitboeken:"Uitboeken", inboeken:"Inboeken", meer:"Meer",
+ voorraad:"Voorraad", ov_tabblad:"Overzicht uitdraaien", ov_uitleg:"Kies een overzicht, zet de filters zoals je het hebben wilt en download een Excel-bestand. In Excel zit boven elke kolom ook nog een filterknop, en de titelbalk blijft staan bij het scrollen. Artikeloverzichten krijgen een tabblad per afdeling; totaaloverzichten staan op één blad.", ov_voorraad:"Voorraad nu", ov_bestellen:"Te bestellen", ov_verbruik:"Verbruik", ov_merk:"Per merk", ov_kleur:"Per kleur", ov_boekingen:"Alle boekingen", ov_voorraad_uitleg:"Alles wat er nu ligt, met voorraad, verpakkingsgrootte en hoeveel hele verpakkingen dat is. Handig om te zien waar je op losse dozen zit en waar op pallets.", ov_bestellen_uitleg:"Alleen standaardartikelen die onder hun minimum staan, met het tekort en hoeveel je moet bijbestellen om weer op het maximum te komen — in eenheden én in hele verpakkingen.", ov_verbruik_uitleg:"Hoeveel er in de gekozen periode in en uit is gegaan, per artikel, de meest gebruikte bovenaan. Dit is het overzicht om op te zien waarvan het loont om groter in te kopen.", ov_merk_uitleg:"Totalen per merk: hoeveel artikelen, hoeveel er ligt en hoeveel er in de periode is verbruikt.", ov_kleur_uitleg:"Totalen per kleur, of per categorie in het magazijn. Zo zie je welke kleuren het hardst gaan.", ov_boekingen_uitleg:"Elke in- en uitboeking los, met datum, tijd, aantal en de stand erna. De ruwe gegevens, om zelf mee te rekenen.", ov_afdelingen:"Afdelingen", ov_alleafdelingen:"Alle afdelingen", ov_welkoverzicht:"Welk overzicht", ov_filters:"Filters", ov_resultaat:"Resultaat", ov_alle:"Alle", ov_minaantal:"Minimaal in huis", ov_minaantaltip:"Bijvoorbeeld 20", ov_van:"Van", ov_tot:"Tot", ov_week:"Week", ov_maand:"Maand", ov_kwartaal:"Kwartaal", ov_jaar:"Jaar", ov_altijd:"Alles", ov_alleenvoorraad:"Alleen wat er ligt", ov_alleenstandaard:"Alleen standaardartikelen", ov_alleenbeweging:"Alleen met beweging", ov_ookinactief:"Ook artikelen die niet meer gebruikt worden", ov_regels:"regels", ov_tabbladen:"tabbladen", ov_voorbeeldsub:"De eerste vijf regels en vijf kolommen; in het bestand staat alles.", ov_downloaden:"Excel downloaden", ov_excelsub:"Het bestand wordt op je apparaat opgeslagen en kan daarna gewoon gemaild worden.", ov_klaar:"Overzicht gemaakt, {n} regels", ov_geenregels:"Geen regels om uit te draaien", ov_misgegaan:"Het maken van het bestand is misgegaan", ov_code:"Artikelcode", ov_ralnaam:"Kleurnaam", ov_type:"Type", ov_glans:"Glans", ov_eenheid:"Eenheid", ov_perverpakking:"Per verpakking", ov_verpakkingen:"Verpakkingen", ov_minimum:"Minimum", ov_maximum:"Maximum", ov_tekort:"Tekort", ov_bestellentot:"Bijbestellen", ov_dozenbestellen:"Verpakkingen bestellen", ov_standaard:"Standaard", ov_barcode:"Barcode", ov_laatsteboeking:"Laatste boeking", ov_ingeboekt:"Ingeboekt", ov_uitgeboekt:"Uitgeboekt", ov_netto:"Netto", ov_boekingen2:"Boekingen", ov_aantalartikelen:"Aantal artikelen", ov_geenmerk:"(geen merk)", ov_geenkleur:"(geen kleur)", ov_permerk:"Per merk", ov_perkleur:"Per kleur", ov_datum:"Datum", ov_tijd:"Tijd", ov_inuit:"In of uit", ov_aantal:"Aantal", ov_standna:"Stand erna", ov_dozen:"Dozen", ov_opmerking:"Opmerking", ov_in:"In", ov_uit:"Uit", ja:"Ja", nee:"Nee", recht_overzicht:"Overzichten uitdraaien", rechtuit_overzicht:"Excel-overzichten van de voorraad maken", wwkop:"Wachtwoorden", wwuitleg:"De standaardwachtwoorden staan in het bestand zelf en zijn dus leesbaar voor iedereen die de pagina opvraagt. Stel je hier een eigen wachtwoord in, dan staat dat alleen in jullie database en werkt het standaardwachtwoord niet meer voor dat account. Let op: een nieuw apparaat dat nog nooit verbonden is geweest kent alleen de standaardwachtwoorden — dat is de enige manier om een toestel op te starten. Verlies je het beheerderswachtwoord, dan kom je er alleen via een herstelpunt of een back-up weer in.", wweigen:"eigen wachtwoord", wwvast:"standaard", wwnieuw:"Nieuw wachtwoord", wwnieuwtip:"Minimaal 4 tekens", wwtoon:"Wachtwoorden tonen", wwverberg:"Wachtwoorden verbergen", wwleeg:"Vul een wachtwoord in", wwkort:"Minimaal 4 tekens", wwdubbel:"Dat wachtwoord is al van een ander account", wwklaar:"Wachtwoord van {a} gewijzigd", wwterug:"{a} gebruikt weer het standaardwachtwoord", wwadminvraag:"Je verandert het wachtwoord van de beheerder. Raak je het kwijt, dan kom je er alleen nog in via een herstelpunt of een back-up. Doorgaan?", wijzigen:"Wijzigen", sluiten:"Sluiten", vbkop:"Voorbeelddata opruimen", vbuitleg:"In een eerdere versie zat een knop om een voorbeeldlijst in te laden. Die knop is er niet meer, maar wat er ooit mee is ingeladen staat er nog. Hier haal je die artikelen er gericht uit. Alles wat jij zelf hebt ingevoerd blijft staan, en artikelen met voorraad of met boekingen blijven ook staan — die beoordeel je liever zelf. Er wordt eerst een herstelpunt gemaakt.", vbgevonden:"{n} voorbeeldartikelen", vbblijft:"{n} met voorraad", vbopruimen:"Opruimen", vbvraag:"{n} voorbeeldartikelen bij {afd} worden verwijderd, met hun boekingen; {m} daarvan hebben voorraad. Er wordt eerst een herstelpunt gemaakt. Bijvoorbeeld:", vbklaar:"{n} voorbeeldartikelen opgeruimd", vertalen:"Omschrijvingen vertalen", vertaaluitleg:"Omschrijvingen van magazijnartikelen staan in het Nederlands in de database — dat is ook wat er op de bestelmail naar de leverancier komt. Op het scherm worden ze vertaald. Bekende woorden en RAL-kleuren gaan vanzelf; een nieuw woord wordt één keer opgehaald en daarna bewaard, ook voor de anderen. Lukt dat niet, dan blijft het Nederlands staan.", vertalenauto:"Nieuwe woorden automatisch ophalen", vertalenautosub:"Alleen voor woorden die de app nog niet kent. Er wordt niets anders verstuurd dan dat ene woord.", vertaaltesten:"Vertaler testen", vertaaltestbezig:"Even proberen…", vertaaltestok:"De vertaler werkt", vertaaltestfout:"De vertaler is nu niet bereikbaar. De app werkt gewoon door; omschrijvingen die hij nog niet kent blijven in het Nederlands staan.", vertaalaantal:"Zelf opgehaald of verbeterd: {n}", vertaling:"Vertaling", vertalingsub:"Leeg laten is prima. Wat je hier invult geldt voor elk artikel met dezelfde omschrijving.", uitboeken:"Uitboeken", inboeken:"Inboeken", meer:"Meer", filter_merk:"Merk", filter_kleur:"Kleur", filter_glans:"Glans", filter_wis:"Wissen", checkafgehandeld:"Afgehandeld", his_uitleg:"Alles wat er in deze afdeling is in- en uitgeboekt, nieuwste bovenaan. Druk op een regel om naar de coating te gaan. Boven elke dag staat wat er die dag netto bij is gekomen en af is gegaan.", his_alles:"Alles", his_in:"Ingeboekt", his_uit:"Uitgeboekt", his_vandaag:"Vandaag", his_gisteren:"Gisteren", his_niets:"Nog niets geboekt", his_meer:"Nog {n} oudere boekingen tonen", inb_heel:"Hele verpakkingen", inb_los:"Los aantal", inb_aantaleenheid:"Aantal {e}", inb_lostip:"Bijvoorbeeld 7,5", ge_in:"Ingeboekt", ge_uit:"Uitgeboekt", ge_nu:"Nu in huis:", nc_kies:"Kiezen…", nc_anders:"Anders, zelf typen…", nc_terug:"Toch uit de lijst kiezen", nc_kleuren:"Kleuren die je al hebt:", recht_bulk:"Meerdere tegelijk wijzigen", rechtuit_bulk:"Van meerdere artikelen tegelijk de leverancier, het merk, het type of de serie aanpassen", bulk_kop:"Meerdere tegelijk wijzigen", bulk_uitleg:"Verandert er iets dat voor een hele groep artikelen geldt — een andere leverancier voor een merk bijvoorbeeld — dan pas je dat hier in één keer aan in plaats van artikel voor artikel. Kies eerst welke artikelen je raakt, controleer het aantal, en wijzig daarna één veld. Voorraad, boekingen en historie worden nooit aangeraakt, en er gaat eerst automatisch een herstelpunt in.", bulk_wie:"Welke artikelen", bulk_wat:"Wat verander je", bulk_raakt:"Dit gaat over {n} artikelen", bulk_veld_lev:"Leverancier", bulk_veld_merk:"Merk", bulk_veld_type:"Type", bulk_veld_serie:"Serie", bulk_naar:"Nieuwe {veld}", bulk_naartip:"Typ of kies de nieuwe waarde", bulk_doorvoeren:"Doorvoeren", bulk_vulin:"Vul eerst de nieuwe waarde in", bulk_kieslev:"Kies eerst een leverancier om te hernoemen", bulk_nietsteveranderen:"Daar verandert niets van", bulk_vraag:"Bij {n} artikelen wordt de {veld} \u201C{naar}\u201D. Er wordt eerst een herstelpunt gemaakt. Bijvoorbeeld:", bulk_klaar:"{n} artikelen gewijzigd", bulk_veilig:"Voorraad, boekingen en historie blijven ongemoeid. Er gaat eerst een herstelpunt in.", bulk_hernoemkop:"Heet deze leverancier voortaan anders?", bulk_hernoemsub:"Gebruik dit als het bedrijf zelf van naam verandert. Dan wordt \u201C{oud}\u201D overal hernoemd, in alle afdelingen, en verhuist het bestelmailadres mee.", bulk_hernoemen:"Leverancier hernoemen", bulk_hernoemvraag:"\u201C{oud}\u201D wordt overal \u201C{naar}\u201D, bij {n} artikelen in alle afdelingen.", bulk_mailmee:"Het bestelmailadres ({m}) verhuist mee.", bulk_hernoemklaar:"Leverancier hernoemd bij {n} artikelen", boekenknop:"Boeken", recht_historie:"Historie bekijken", rechtuit_historie:"Het tabblad Historie met alle boekingen zien",
  instellingen:"Instellingen", inhuis:"In huis", coatings:"coatings",
  zoek:"Zoek, bijv. axalta ral9005",
 
@@ -1011,7 +1071,7 @@ nl:{
  kg:"kg", dozen:"dozen", doos:"doos"
 },
 en:{
- voorraad:"Stock", ov_tabblad:"Export overview", ov_uitleg:"Pick an overview, set the filters the way you want them and download an Excel file. In Excel every column also has a filter button, and the header row stays put while you scroll. Item overviews get a sheet per department; totals go on one sheet.", ov_voorraad:"Stock now", ov_bestellen:"To order", ov_verbruik:"Usage", ov_merk:"By brand", ov_kleur:"By colour", ov_boekingen:"All bookings", ov_voorraad_uitleg:"Everything on the shelf, with stock, pack size and how many full packs that is. Useful to see where you are down to single boxes and where you are on pallets.", ov_bestellen_uitleg:"Only standard items below their minimum, with the shortfall and how much to order to reach the maximum again — in units and in whole packs.", ov_verbruik_uitleg:"How much went in and out over the chosen period, per item, most-used first. This is the overview that shows where buying bigger pays off.", ov_merk_uitleg:"Totals per brand: how many items, how much is on the shelf and how much was used in the period.", ov_kleur_uitleg:"Totals per colour, or per category in the warehouse. Shows which colours move fastest.", ov_boekingen_uitleg:"Every booking in and out separately, with date, time, amount and the level afterwards. The raw data to work with yourself.", ov_afdelingen:"Departments", ov_alleafdelingen:"All departments", ov_welkoverzicht:"Which overview", ov_filters:"Filters", ov_resultaat:"Result", ov_alle:"All", ov_minaantal:"At least in stock", ov_minaantaltip:"For example 20", ov_van:"From", ov_tot:"To", ov_week:"Week", ov_maand:"Month", ov_kwartaal:"Quarter", ov_jaar:"Year", ov_altijd:"Everything", ov_alleenvoorraad:"Only what is in stock", ov_alleenstandaard:"Only standard items", ov_alleenbeweging:"Only with movement", ov_ookinactief:"Include items no longer in use", ov_regels:"rows", ov_tabbladen:"sheets", ov_voorbeeldsub:"The first five rows and five columns; the file has everything.", ov_downloaden:"Download Excel", ov_excelsub:"The file is saved on your device and can be emailed from there.", ov_klaar:"Overview created, {n} rows", ov_geenregels:"No rows to export", ov_misgegaan:"Creating the file failed", ov_code:"Item code", ov_ralnaam:"Colour name", ov_type:"Type", ov_glans:"Gloss", ov_eenheid:"Unit", ov_perverpakking:"Per pack", ov_verpakkingen:"Packs", ov_minimum:"Minimum", ov_maximum:"Maximum", ov_tekort:"Shortfall", ov_bestellentot:"To order", ov_dozenbestellen:"Packs to order", ov_standaard:"Standard", ov_barcode:"Barcode", ov_laatsteboeking:"Last booking", ov_ingeboekt:"Booked in", ov_uitgeboekt:"Booked out", ov_netto:"Net", ov_boekingen2:"Bookings", ov_aantalartikelen:"Number of items", ov_geenmerk:"(no brand)", ov_geenkleur:"(no colour)", ov_permerk:"By brand", ov_perkleur:"By colour", ov_datum:"Date", ov_tijd:"Time", ov_inuit:"In or out", ov_aantal:"Amount", ov_standna:"Level after", ov_dozen:"Boxes", ov_opmerking:"Note", ov_in:"In", ov_uit:"Out", ja:"Yes", nee:"No", recht_overzicht:"Export overviews", rechtuit_overzicht:"Create Excel overviews of the stock", wwkop:"Passwords", wwuitleg:"The default passwords are in the file itself, so anyone who opens the page can read them. Set your own password here and it lives only in your database; the default then stops working for that account. Note: a new device that has never connected knows only the default passwords — that is the only way to set one up. If you lose the admin password, a restore point or a backup is the only way back in.", wweigen:"own password", wwvast:"default", wwnieuw:"New password", wwnieuwtip:"At least 4 characters", wwtoon:"Show passwords", wwverberg:"Hide passwords", wwleeg:"Enter a password", wwkort:"At least 4 characters", wwdubbel:"That password already belongs to another account", wwklaar:"Password for {a} changed", wwterug:"{a} uses the default password again", wwadminvraag:"You are changing the administrator password. If you lose it, a restore point or a backup is the only way back in. Continue?", wijzigen:"Change", sluiten:"Close", vbkop:"Clean up sample data", vbuitleg:"An earlier version had a button to load a sample list. That button is gone, but whatever was loaded with it is still there. Here you remove those items specifically. Anything you entered yourself stays, and items with stock or bookings stay too — you would rather judge those yourself. A restore point is made first.", vbgevonden:"{n} sample items", vbblijft:"{n} with stock", vbopruimen:"Clean up", vbvraag:"{n} sample items in {afd} will be removed, along with their bookings; {m} of them have stock. A restore point is made first. For example:", vbklaar:"{n} sample items removed", vertalen:"Translate descriptions", vertaaluitleg:"Warehouse item descriptions are stored in Dutch — that is also what goes on the order email to the supplier. On screen they are translated. Known words and RAL colours are handled automatically; a new word is fetched once and then kept, for everyone. If that fails, the Dutch stays.", vertalenauto:"Fetch new words automatically", vertalenautosub:"Only for words the app does not know yet. Nothing but that one word is sent.", vertaaltesten:"Test the translator", vertaaltestbezig:"Trying…", vertaaltestok:"The translator works", vertaaltestfout:"The translator cannot be reached right now. The app carries on; descriptions it does not know yet stay in Dutch.", vertaalaantal:"Fetched or corrected: {n}", vertaling:"Translation", vertalingsub:"Leaving it empty is fine. What you enter here applies to every item with the same description.", uitboeken:"Book out", inboeken:"Book in", meer:"More",
+ voorraad:"Stock", ov_tabblad:"Export overview", ov_uitleg:"Pick an overview, set the filters the way you want them and download an Excel file. In Excel every column also has a filter button, and the header row stays put while you scroll. Item overviews get a sheet per department; totals go on one sheet.", ov_voorraad:"Stock now", ov_bestellen:"To order", ov_verbruik:"Usage", ov_merk:"By brand", ov_kleur:"By colour", ov_boekingen:"All bookings", ov_voorraad_uitleg:"Everything on the shelf, with stock, pack size and how many full packs that is. Useful to see where you are down to single boxes and where you are on pallets.", ov_bestellen_uitleg:"Only standard items below their minimum, with the shortfall and how much to order to reach the maximum again — in units and in whole packs.", ov_verbruik_uitleg:"How much went in and out over the chosen period, per item, most-used first. This is the overview that shows where buying bigger pays off.", ov_merk_uitleg:"Totals per brand: how many items, how much is on the shelf and how much was used in the period.", ov_kleur_uitleg:"Totals per colour, or per category in the warehouse. Shows which colours move fastest.", ov_boekingen_uitleg:"Every booking in and out separately, with date, time, amount and the level afterwards. The raw data to work with yourself.", ov_afdelingen:"Departments", ov_alleafdelingen:"All departments", ov_welkoverzicht:"Which overview", ov_filters:"Filters", ov_resultaat:"Result", ov_alle:"All", ov_minaantal:"At least in stock", ov_minaantaltip:"For example 20", ov_van:"From", ov_tot:"To", ov_week:"Week", ov_maand:"Month", ov_kwartaal:"Quarter", ov_jaar:"Year", ov_altijd:"Everything", ov_alleenvoorraad:"Only what is in stock", ov_alleenstandaard:"Only standard items", ov_alleenbeweging:"Only with movement", ov_ookinactief:"Include items no longer in use", ov_regels:"rows", ov_tabbladen:"sheets", ov_voorbeeldsub:"The first five rows and five columns; the file has everything.", ov_downloaden:"Download Excel", ov_excelsub:"The file is saved on your device and can be emailed from there.", ov_klaar:"Overview created, {n} rows", ov_geenregels:"No rows to export", ov_misgegaan:"Creating the file failed", ov_code:"Item code", ov_ralnaam:"Colour name", ov_type:"Type", ov_glans:"Gloss", ov_eenheid:"Unit", ov_perverpakking:"Per pack", ov_verpakkingen:"Packs", ov_minimum:"Minimum", ov_maximum:"Maximum", ov_tekort:"Shortfall", ov_bestellentot:"To order", ov_dozenbestellen:"Packs to order", ov_standaard:"Standard", ov_barcode:"Barcode", ov_laatsteboeking:"Last booking", ov_ingeboekt:"Booked in", ov_uitgeboekt:"Booked out", ov_netto:"Net", ov_boekingen2:"Bookings", ov_aantalartikelen:"Number of items", ov_geenmerk:"(no brand)", ov_geenkleur:"(no colour)", ov_permerk:"By brand", ov_perkleur:"By colour", ov_datum:"Date", ov_tijd:"Time", ov_inuit:"In or out", ov_aantal:"Amount", ov_standna:"Level after", ov_dozen:"Boxes", ov_opmerking:"Note", ov_in:"In", ov_uit:"Out", ja:"Yes", nee:"No", recht_overzicht:"Export overviews", rechtuit_overzicht:"Create Excel overviews of the stock", wwkop:"Passwords", wwuitleg:"The default passwords are in the file itself, so anyone who opens the page can read them. Set your own password here and it lives only in your database; the default then stops working for that account. Note: a new device that has never connected knows only the default passwords — that is the only way to set one up. If you lose the admin password, a restore point or a backup is the only way back in.", wweigen:"own password", wwvast:"default", wwnieuw:"New password", wwnieuwtip:"At least 4 characters", wwtoon:"Show passwords", wwverberg:"Hide passwords", wwleeg:"Enter a password", wwkort:"At least 4 characters", wwdubbel:"That password already belongs to another account", wwklaar:"Password for {a} changed", wwterug:"{a} uses the default password again", wwadminvraag:"You are changing the administrator password. If you lose it, a restore point or a backup is the only way back in. Continue?", wijzigen:"Change", sluiten:"Close", vbkop:"Clean up sample data", vbuitleg:"An earlier version had a button to load a sample list. That button is gone, but whatever was loaded with it is still there. Here you remove those items specifically. Anything you entered yourself stays, and items with stock or bookings stay too — you would rather judge those yourself. A restore point is made first.", vbgevonden:"{n} sample items", vbblijft:"{n} with stock", vbopruimen:"Clean up", vbvraag:"{n} sample items in {afd} will be removed, along with their bookings; {m} of them have stock. A restore point is made first. For example:", vbklaar:"{n} sample items removed", vertalen:"Translate descriptions", vertaaluitleg:"Warehouse item descriptions are stored in Dutch — that is also what goes on the order email to the supplier. On screen they are translated. Known words and RAL colours are handled automatically; a new word is fetched once and then kept, for everyone. If that fails, the Dutch stays.", vertalenauto:"Fetch new words automatically", vertalenautosub:"Only for words the app does not know yet. Nothing but that one word is sent.", vertaaltesten:"Test the translator", vertaaltestbezig:"Trying…", vertaaltestok:"The translator works", vertaaltestfout:"The translator cannot be reached right now. The app carries on; descriptions it does not know yet stay in Dutch.", vertaalaantal:"Fetched or corrected: {n}", vertaling:"Translation", vertalingsub:"Leaving it empty is fine. What you enter here applies to every item with the same description.", uitboeken:"Book out", inboeken:"Book in", meer:"More", filter_merk:"Brand", filter_kleur:"Colour", filter_glans:"Gloss", filter_wis:"Clear", checkafgehandeld:"Handled", his_uitleg:"Everything booked in and out in this department, newest first. Tap a row to go to the coating. Above each day you see the net amount added and taken out that day.", his_alles:"All", his_in:"Booked in", his_uit:"Booked out", his_vandaag:"Today", his_gisteren:"Yesterday", his_niets:"Nothing booked yet", his_meer:"Show {n} older bookings", inb_heel:"Whole packs", inb_los:"Loose amount", inb_aantaleenheid:"Amount in {e}", inb_lostip:"For example 7.5", ge_in:"Booked in", ge_uit:"Booked out", ge_nu:"Now in stock:", nc_kies:"Choose…", nc_anders:"Something else, type it", nc_terug:"Pick from the list instead", nc_kleuren:"Colours you already have:", recht_bulk:"Change several at once", rechtuit_bulk:"Change the supplier, brand, type or series of several items at once", bulk_kop:"Change several at once", bulk_uitleg:"When something changes for a whole group of items — a different supplier for a brand, say — you change it here in one go instead of item by item. First choose which items you affect, check the number, then change one field. Stock, bookings and history are never touched, and a restore point is made first.", bulk_wie:"Which items", bulk_wat:"What are you changing", bulk_raakt:"This covers {n} items", bulk_veld_lev:"Supplier", bulk_veld_merk:"Brand", bulk_veld_type:"Type", bulk_veld_serie:"Series", bulk_naar:"New {veld}", bulk_naartip:"Type or pick the new value", bulk_doorvoeren:"Apply", bulk_vulin:"Enter the new value first", bulk_kieslev:"Pick a supplier to rename first", bulk_nietsteveranderen:"Nothing would change there", bulk_vraag:"For {n} items the {veld} becomes \u201C{naar}\u201D. A restore point is made first. For example:", bulk_klaar:"{n} items changed", bulk_veilig:"Stock, bookings and history stay untouched. A restore point is made first.", bulk_hernoemkop:"Is this supplier called something else now?", bulk_hernoemsub:"Use this when the company itself changes its name. \u201C{oud}\u201D is then renamed everywhere, in every department, and the order email address moves with it.", bulk_hernoemen:"Rename supplier", bulk_hernoemvraag:"\u201C{oud}\u201D becomes \u201C{naar}\u201D everywhere, for {n} items across all departments.", bulk_mailmee:"The order email address ({m}) moves with it.", bulk_hernoemklaar:"Supplier renamed on {n} items", boekenknop:"Book", recht_historie:"View history", rechtuit_historie:"See the History tab with all bookings",
  instellingen:"Settings", inhuis:"In stock", coatings:"coatings",
  zoek:"Search, e.g. axalta ral9005",
 
@@ -1121,7 +1181,7 @@ en:{
  kg:"kg", dozen:"boxes", doos:"box"
 },
 hu:{
- voorraad:"Készlet", ov_tabblad:"Kimutatás exportálása", ov_uitleg:"Válasszon kimutatást, állítsa be a szűrőket és töltse le az Excel-fájlt. Az Excelben minden oszlopnál van szűrőgomb, és a fejléc görgetéskor a helyén marad. A cikkszintű kimutatások részlegenként külön lapra kerülnek; az összesítések egy lapra.", ov_voorraad:"Jelenlegi készlet", ov_bestellen:"Rendelendő", ov_verbruik:"Felhasználás", ov_merk:"Gyártónként", ov_kleur:"Színenként", ov_boekingen:"Minden könyvelés", ov_voorraad_uitleg:"Minden, ami a polcon van: készlet, kiszerelés és hány teljes csomag az. Jól látszik, hol tart már csak egy doboznál és hol raklapnál.", ov_bestellen_uitleg:"Csak a minimum alatti alapcikkek, a hiánnyal és azzal, mennyit kell rendelni a maximumig — egységben és teljes csomagban is.", ov_verbruik_uitleg:"Mennyi ment be és ki a választott időszakban, cikkenként, a legtöbbet használt elől. Ebből látszik, hol éri meg nagyobb tételben venni.", ov_merk_uitleg:"Összesítés gyártónként: hány cikk, mennyi van készleten és mennyi fogyott az időszakban.", ov_kleur_uitleg:"Összesítés színenként, a raktárban kategóriánként. Látszik, mely színek fogynak a leggyorsabban.", ov_boekingen_uitleg:"Minden be- és kikönyvelés külön, dátummal, idővel, mennyiséggel és az utána lévő állapottal. A nyers adat.", ov_afdelingen:"Részlegek", ov_alleafdelingen:"Minden részleg", ov_welkoverzicht:"Melyik kimutatás", ov_filters:"Szűrők", ov_resultaat:"Eredmény", ov_alle:"Mind", ov_minaantal:"Legalább készleten", ov_minaantaltip:"Például 20", ov_van:"Tól", ov_tot:"Ig", ov_week:"Hét", ov_maand:"Hónap", ov_kwartaal:"Negyedév", ov_jaar:"Év", ov_altijd:"Minden", ov_alleenvoorraad:"Csak ami készleten van", ov_alleenstandaard:"Csak alapcikkek", ov_alleenbeweging:"Csak mozgással", ov_ookinactief:"A már nem használt cikkekkel együtt", ov_regels:"sor", ov_tabbladen:"lap", ov_voorbeeldsub:"Az első öt sor és öt oszlop; a fájlban minden benne van.", ov_downloaden:"Excel letöltése", ov_excelsub:"A fájl az eszközön tárolódik, onnan e-mailben továbbítható.", ov_klaar:"Kimutatás kész, {n} sor", ov_geenregels:"Nincs exportálható sor", ov_misgegaan:"A fájl készítése nem sikerült", ov_code:"Cikk-kód", ov_ralnaam:"Szín neve", ov_type:"Típus", ov_glans:"Fényesség", ov_eenheid:"Egység", ov_perverpakking:"Csomagonként", ov_verpakkingen:"Csomag", ov_minimum:"Minimum", ov_maximum:"Maximum", ov_tekort:"Hiány", ov_bestellentot:"Rendelendő", ov_dozenbestellen:"Rendelendő csomag", ov_standaard:"Alap", ov_barcode:"Vonalkód", ov_laatsteboeking:"Utolsó könyvelés", ov_ingeboekt:"Bekönyvelve", ov_uitgeboekt:"Kikönyvelve", ov_netto:"Nettó", ov_boekingen2:"Könyvelések", ov_aantalartikelen:"Cikkek száma", ov_geenmerk:"(nincs gyártó)", ov_geenkleur:"(nincs szín)", ov_permerk:"Gyártónként", ov_perkleur:"Színenként", ov_datum:"Dátum", ov_tijd:"Idő", ov_inuit:"Be vagy ki", ov_aantal:"Mennyiség", ov_standna:"Állapot utána", ov_dozen:"Doboz", ov_opmerking:"Megjegyzés", ov_in:"Be", ov_uit:"Ki", ja:"Igen", nee:"Nem", recht_overzicht:"Kimutatások exportálása", rechtuit_overzicht:"Excel-kimutatások készítése a készletről", wwkop:"Jelszavak", wwuitleg:"Az alapértelmezett jelszavak magában a fájlban vannak, tehát bárki elolvashatja, aki megnyitja az oldalt. Ha itt saját jelszót állít be, az csak az Ön adatbázisában van, és az alapértelmezett többé nem működik arra a fiókra. Figyelem: egy új, még soha nem csatlakozott eszköz csak az alapértelmezett jelszavakat ismeri — csak így lehet beüzemelni. Ha elveszíti az adminisztrátori jelszót, csak visszasállítási pontból vagy mentésből juthat be.", wweigen:"saját jelszó", wwvast:"alapértelmezett", wwnieuw:"Új jelszó", wwnieuwtip:"Legalább 4 karakter", wwtoon:"Jelszavak mutatása", wwverberg:"Jelszavak elrejtése", wwleeg:"Adjon meg jelszót", wwkort:"Legalább 4 karakter", wwdubbel:"Ez a jelszó már egy másik fiókhöz tartozik", wwklaar:"{a} jelszava módosítva", wwterug:"{a} ismét az alapértelmezett jelszót használja", wwadminvraag:"Az adminisztrátori jelszót módosítja. Ha elveszíti, csak visszasállítási pontból vagy mentésből juthat be. Folytatja?", wijzigen:"Módosítás", sluiten:"Bezárás", vbkop:"Mintaadatok takarítása", vbuitleg:"Egy korábbi változatban volt egy gomb a mintalista betöltéséhez. Az a gomb már nincs, de amit vele betöltöttek, az még ott van. Itt célzottan eltávolíthatja azokat. Amit Ön vitt be, az marad, és a készlettel vagy könyveléssel rendelkező tételek is maradnak — azokat inkább maga ítéli meg. Előbb visszasállítási pont készül.", vbgevonden:"{n} mintatétel", vbblijft:"{n} készlettel", vbopruimen:"Takarítás", vbvraag:"{n} mintatétel törlődik a(z) {afd} részlegnél, a könyveléseikkel együtt; közülük {m} rendelkezik készlettel. Előbb visszasállítási pont készül. Például:", vbklaar:"{n} mintatétel eltávolítva", vertalen:"Megnevezések fordítása", vertaaluitleg:"A raktári cikkek megnevezése hollandul van eltárolva — ez kerül a beszállítónak küldött rendelésre is. A képernyőn lefordítva jelenik meg. Az ismert szavak és a RAL-színek automatikusan mennek; egy új szót egyszer lekér az alkalmazás, és utána megjegyzi, mindenki számára. Ha ez nem sikerül, marad a holland.", vertalenauto:"Új szavak automatikus lekérése", vertalenautosub:"Csak olyan szavakra, amelyeket az alkalmazás még nem ismer. Csak az az egy szó kerül elküldésre.", vertaaltesten:"Fordító tesztelése", vertaaltestbezig:"Próbálkozás…", vertaaltestok:"A fordító működik", vertaaltestfout:"A fordító jelenleg nem érhető el. Az alkalmazás tovább működik; az ismeretlen megnevezések hollandul maradnak.", vertaalaantal:"Lekérve vagy javítva: {n}", vertaling:"Fordítás", vertalingsub:"Üresen is hagyhatja. Amit ide ír, az minden azonos megnevezésű cikkre érvényes.", uitboeken:"Kivételezés", inboeken:"Bevételezés", meer:"Több",
+ voorraad:"Készlet", ov_tabblad:"Kimutatás exportálása", ov_uitleg:"Válasszon kimutatást, állítsa be a szűrőket és töltse le az Excel-fájlt. Az Excelben minden oszlopnál van szűrőgomb, és a fejléc görgetéskor a helyén marad. A cikkszintű kimutatások részlegenként külön lapra kerülnek; az összesítések egy lapra.", ov_voorraad:"Jelenlegi készlet", ov_bestellen:"Rendelendő", ov_verbruik:"Felhasználás", ov_merk:"Gyártónként", ov_kleur:"Színenként", ov_boekingen:"Minden könyvelés", ov_voorraad_uitleg:"Minden, ami a polcon van: készlet, kiszerelés és hány teljes csomag az. Jól látszik, hol tart már csak egy doboznál és hol raklapnál.", ov_bestellen_uitleg:"Csak a minimum alatti alapcikkek, a hiánnyal és azzal, mennyit kell rendelni a maximumig — egységben és teljes csomagban is.", ov_verbruik_uitleg:"Mennyi ment be és ki a választott időszakban, cikkenként, a legtöbbet használt elől. Ebből látszik, hol éri meg nagyobb tételben venni.", ov_merk_uitleg:"Összesítés gyártónként: hány cikk, mennyi van készleten és mennyi fogyott az időszakban.", ov_kleur_uitleg:"Összesítés színenként, a raktárban kategóriánként. Látszik, mely színek fogynak a leggyorsabban.", ov_boekingen_uitleg:"Minden be- és kikönyvelés külön, dátummal, idővel, mennyiséggel és az utána lévő állapottal. A nyers adat.", ov_afdelingen:"Részlegek", ov_alleafdelingen:"Minden részleg", ov_welkoverzicht:"Melyik kimutatás", ov_filters:"Szűrők", ov_resultaat:"Eredmény", ov_alle:"Mind", ov_minaantal:"Legalább készleten", ov_minaantaltip:"Például 20", ov_van:"Tól", ov_tot:"Ig", ov_week:"Hét", ov_maand:"Hónap", ov_kwartaal:"Negyedév", ov_jaar:"Év", ov_altijd:"Minden", ov_alleenvoorraad:"Csak ami készleten van", ov_alleenstandaard:"Csak alapcikkek", ov_alleenbeweging:"Csak mozgással", ov_ookinactief:"A már nem használt cikkekkel együtt", ov_regels:"sor", ov_tabbladen:"lap", ov_voorbeeldsub:"Az első öt sor és öt oszlop; a fájlban minden benne van.", ov_downloaden:"Excel letöltése", ov_excelsub:"A fájl az eszközön tárolódik, onnan e-mailben továbbítható.", ov_klaar:"Kimutatás kész, {n} sor", ov_geenregels:"Nincs exportálható sor", ov_misgegaan:"A fájl készítése nem sikerült", ov_code:"Cikk-kód", ov_ralnaam:"Szín neve", ov_type:"Típus", ov_glans:"Fényesség", ov_eenheid:"Egység", ov_perverpakking:"Csomagonként", ov_verpakkingen:"Csomag", ov_minimum:"Minimum", ov_maximum:"Maximum", ov_tekort:"Hiány", ov_bestellentot:"Rendelendő", ov_dozenbestellen:"Rendelendő csomag", ov_standaard:"Alap", ov_barcode:"Vonalkód", ov_laatsteboeking:"Utolsó könyvelés", ov_ingeboekt:"Bekönyvelve", ov_uitgeboekt:"Kikönyvelve", ov_netto:"Nettó", ov_boekingen2:"Könyvelések", ov_aantalartikelen:"Cikkek száma", ov_geenmerk:"(nincs gyártó)", ov_geenkleur:"(nincs szín)", ov_permerk:"Gyártónként", ov_perkleur:"Színenként", ov_datum:"Dátum", ov_tijd:"Idő", ov_inuit:"Be vagy ki", ov_aantal:"Mennyiség", ov_standna:"Állapot utána", ov_dozen:"Doboz", ov_opmerking:"Megjegyzés", ov_in:"Be", ov_uit:"Ki", ja:"Igen", nee:"Nem", recht_overzicht:"Kimutatások exportálása", rechtuit_overzicht:"Excel-kimutatások készítése a készletről", wwkop:"Jelszavak", wwuitleg:"Az alapértelmezett jelszavak magában a fájlban vannak, tehát bárki elolvashatja, aki megnyitja az oldalt. Ha itt saját jelszót állít be, az csak az Ön adatbázisában van, és az alapértelmezett többé nem működik arra a fiókra. Figyelem: egy új, még soha nem csatlakozott eszköz csak az alapértelmezett jelszavakat ismeri — csak így lehet beüzemelni. Ha elveszíti az adminisztrátori jelszót, csak visszasállítási pontból vagy mentésből juthat be.", wweigen:"saját jelszó", wwvast:"alapértelmezett", wwnieuw:"Új jelszó", wwnieuwtip:"Legalább 4 karakter", wwtoon:"Jelszavak mutatása", wwverberg:"Jelszavak elrejtése", wwleeg:"Adjon meg jelszót", wwkort:"Legalább 4 karakter", wwdubbel:"Ez a jelszó már egy másik fiókhöz tartozik", wwklaar:"{a} jelszava módosítva", wwterug:"{a} ismét az alapértelmezett jelszót használja", wwadminvraag:"Az adminisztrátori jelszót módosítja. Ha elveszíti, csak visszasállítási pontból vagy mentésből juthat be. Folytatja?", wijzigen:"Módosítás", sluiten:"Bezárás", vbkop:"Mintaadatok takarítása", vbuitleg:"Egy korábbi változatban volt egy gomb a mintalista betöltéséhez. Az a gomb már nincs, de amit vele betöltöttek, az még ott van. Itt célzottan eltávolíthatja azokat. Amit Ön vitt be, az marad, és a készlettel vagy könyveléssel rendelkező tételek is maradnak — azokat inkább maga ítéli meg. Előbb visszasállítási pont készül.", vbgevonden:"{n} mintatétel", vbblijft:"{n} készlettel", vbopruimen:"Takarítás", vbvraag:"{n} mintatétel törlődik a(z) {afd} részlegnél, a könyveléseikkel együtt; közülük {m} rendelkezik készlettel. Előbb visszasállítási pont készül. Például:", vbklaar:"{n} mintatétel eltávolítva", vertalen:"Megnevezések fordítása", vertaaluitleg:"A raktári cikkek megnevezése hollandul van eltárolva — ez kerül a beszállítónak küldött rendelésre is. A képernyőn lefordítva jelenik meg. Az ismert szavak és a RAL-színek automatikusan mennek; egy új szót egyszer lekér az alkalmazás, és utána megjegyzi, mindenki számára. Ha ez nem sikerül, marad a holland.", vertalenauto:"Új szavak automatikus lekérése", vertalenautosub:"Csak olyan szavakra, amelyeket az alkalmazás még nem ismer. Csak az az egy szó kerül elküldésre.", vertaaltesten:"Fordító tesztelése", vertaaltestbezig:"Próbálkozás…", vertaaltestok:"A fordító működik", vertaaltestfout:"A fordító jelenleg nem érhető el. Az alkalmazás tovább működik; az ismeretlen megnevezések hollandul maradnak.", vertaalaantal:"Lekérve vagy javítva: {n}", vertaling:"Fordítás", vertalingsub:"Üresen is hagyhatja. Amit ide ír, az minden azonos megnevezésű cikkre érvényes.", uitboeken:"Kivételezés", inboeken:"Bevételezés", meer:"Több", filter_merk:"Gyártó", filter_kleur:"Szín", filter_glans:"Fényesség", filter_wis:"Törlés", checkafgehandeld:"Lezárt", his_uitleg:"Minden be- és kikönyvelés ebben a részlegben, a legújabb elöl. Érintsen meg egy sort a cikkhez ugráshoz. Minden nap fölött látszik, mennyi került be és ki aznap.", his_alles:"Mind", his_in:"Bevételezve", his_uit:"Kivételezve", his_vandaag:"Ma", his_gisteren:"Tegnap", his_niets:"Még nincs könyvelés", his_meer:"További {n} korábbi könyvelés", inb_heel:"Teljes csomagok", inb_los:"Szabad mennyiség", inb_aantaleenheid:"Mennyiség ({e})", inb_lostip:"Például 7,5", ge_in:"Bevételezve", ge_uit:"Kivételezve", ge_nu:"Jelenlegi készlet:", nc_kies:"Válasszon…", nc_anders:"Más, beírom", nc_terug:"Mégis a listából", nc_kleuren:"Meglévő színek:", recht_bulk:"Többet egyszerre módosítani", rechtuit_bulk:"Több cikk beszállítóját, gyártóját, típusát vagy sorozatát egyszerre módosítani", bulk_kop:"Többet egyszerre módosítani", bulk_uitleg:"Ha valami egy egész cikkcsoportra változik — például más beszállító egy gyártóhoz —, azt itt egy lépésben módosíthatja, cikkenként helyett. Először válassza ki, mely cikkeket érinti, ellenőrizze a darabszámot, majd módosítson egy mezőt. A készlet, a könyvelések és az előzmények érintetlenek maradnak, és előbb visszaállítási pont készül.", bulk_wie:"Mely cikkek", bulk_wat:"Mit módosít", bulk_raakt:"Ez {n} cikket érint", bulk_veld_lev:"Beszállító", bulk_veld_merk:"Gyártó", bulk_veld_type:"Típus", bulk_veld_serie:"Sorozat", bulk_naar:"Új {veld}", bulk_naartip:"Írja be vagy válassza az új értéket", bulk_doorvoeren:"Végrehajtás", bulk_vulin:"Előbb adja meg az új értéket", bulk_kieslev:"Előbb válasszon beszállítót az átnevezéshez", bulk_nietsteveranderen:"Ott nem változna semmi", bulk_vraag:"{n} cikknél a(z) {veld} \u201E{naar}\u201D lesz. Előbb visszaállítási pont készül. Például:", bulk_klaar:"{n} cikk módosítva", bulk_veilig:"A készlet, a könyvelések és az előzmények érintetlenek maradnak. Előbb visszaállítási pont készül.", bulk_hernoemkop:"Más néven fut ez a beszállító?", bulk_hernoemsub:"Akkor használja, ha maga a cég nevet változtat. Ekkor a(z) \u201E{oud}\u201D mindenhol átnevezésre kerül, minden részlegben, és a rendelési e-mail-cím is vele megy.", bulk_hernoemen:"Beszállító átnevezése", bulk_hernoemvraag:"\u201E{oud}\u201D mindenhol \u201E{naar}\u201D lesz, {n} cikknél, minden részlegben.", bulk_mailmee:"A rendelési e-mail-cím ({m}) is vele megy.", bulk_hernoemklaar:"Beszállító átnevezve {n} cikknél", boekenknop:"Könyvelés", recht_historie:"Előzmények megtekintése", rechtuit_historie:"Az Előzmények fül megtekintése az összes könyveléssel",
  instellingen:"Beállítások", inhuis:"Készleten", coatings:"bevonat",
  zoek:"Keresés, pl. axalta ral9005",
 
@@ -1231,7 +1291,7 @@ hu:{
  kg:"kg", dozen:"doboz", doos:"doboz"
 },
 ro:{
- voorraad:"Stoc", ov_tabblad:"Exportă raport", ov_uitleg:"Alege un raport, setează filtrele cum vrei și descarcă un fișier Excel. În Excel fiecare coloană are și un buton de filtrare, iar rândul de titlu rămâne pe loc la derulare. Rapoartele pe articole primesc o filă per departament; totalurile merg pe o singură filă.", ov_voorraad:"Stoc acum", ov_bestellen:"De comandat", ov_verbruik:"Consum", ov_merk:"Pe marcă", ov_kleur:"Pe culoare", ov_boekingen:"Toate mișcările", ov_voorraad_uitleg:"Tot ce este pe raft, cu stoc, mărimea ambalajului și câte ambalaje întregi înseamnă. Util ca să vezi unde ai rămas la cutii răzlețe și unde ești la paleti.", ov_bestellen_uitleg:"Doar articolele standard sub minim, cu deficitul și cât trebuie comandat ca să ajungi din nou la maxim — în unități și în ambalaje întregi.", ov_verbruik_uitleg:"Cât a intrat și a ieșit în perioada aleasă, pe articol, cele mai folosite primele. Acesta este raportul care arată unde merită să cumperi mai mult odată.", ov_merk_uitleg:"Totaluri pe marcă: câte articole, cât este pe raft și cât s-a consumat în perioadă.", ov_kleur_uitleg:"Totaluri pe culoare, sau pe categorie în magazie. Arată ce culori se mișcă cel mai repede.", ov_boekingen_uitleg:"Fiecare intrare și ieșire separat, cu dată, oră, cantitate și nivelul de după. Datele brute, pentru calcule proprii.", ov_afdelingen:"Departamente", ov_alleafdelingen:"Toate departamentele", ov_welkoverzicht:"Care raport", ov_filters:"Filtre", ov_resultaat:"Rezultat", ov_alle:"Toate", ov_minaantal:"Cel puțin în stoc", ov_minaantaltip:"De exemplu 20", ov_van:"De la", ov_tot:"Până la", ov_week:"Săptămână", ov_maand:"Lună", ov_kwartaal:"Trimestru", ov_jaar:"An", ov_altijd:"Tot", ov_alleenvoorraad:"Doar ce este în stoc", ov_alleenstandaard:"Doar articole standard", ov_alleenbeweging:"Doar cu mișcare", ov_ookinactief:"Inclusiv articolele nefolosite", ov_regels:"rânduri", ov_tabbladen:"file", ov_voorbeeldsub:"Primele cinci rânduri și cinci coloane; fișierul conține tot.", ov_downloaden:"Descarcă Excel", ov_excelsub:"Fișierul se salvează pe dispozitiv și poate fi trimis pe e-mail de acolo.", ov_klaar:"Raport creat, {n} rânduri", ov_geenregels:"Niciun rând de exportat", ov_misgegaan:"Crearea fișierului a eșuat", ov_code:"Cod articol", ov_ralnaam:"Nume culoare", ov_type:"Tip", ov_glans:"Luciu", ov_eenheid:"Unitate", ov_perverpakking:"Per ambalaj", ov_verpakkingen:"Ambalaje", ov_minimum:"Minim", ov_maximum:"Maxim", ov_tekort:"Deficit", ov_bestellentot:"De comandat", ov_dozenbestellen:"Ambalaje de comandat", ov_standaard:"Standard", ov_barcode:"Cod de bare", ov_laatsteboeking:"Ultima mișcare", ov_ingeboekt:"Intrări", ov_uitgeboekt:"Ieșiri", ov_netto:"Net", ov_boekingen2:"Mișcări", ov_aantalartikelen:"Număr de articole", ov_geenmerk:"(fără marcă)", ov_geenkleur:"(fără culoare)", ov_permerk:"Pe marcă", ov_perkleur:"Pe culoare", ov_datum:"Dată", ov_tijd:"Oră", ov_inuit:"Intrare sau ieșire", ov_aantal:"Cantitate", ov_standna:"Nivel după", ov_dozen:"Cutii", ov_opmerking:"Observație", ov_in:"Intrare", ov_uit:"Ieșire", ja:"Da", nee:"Nu", recht_overzicht:"Export rapoarte", rechtuit_overzicht:"Creează rapoarte Excel ale stocului", wwkop:"Parole", wwuitleg:"Parolele implicite se află în fișierul însuși, deci oricine deschide pagina le poate citi. Dacă setezi aici o parolă proprie, aceasta există doar în baza voastră de date, iar cea implicită nu mai funcționează pentru acel cont. Atenție: un dispozitiv nou care nu s-a conectat niciodată cunoaște doar parolele implicite — doar așa poți porni un aparat. Dacă pierzi parola de administrator, singura cale înapoi este un punct de restaurare sau o copie de rezervă.", wweigen:"parolă proprie", wwvast:"implicită", wwnieuw:"Parolă nouă", wwnieuwtip:"Minim 4 caractere", wwtoon:"Arată parolele", wwverberg:"Ascunde parolele", wwleeg:"Introdu o parolă", wwkort:"Minim 4 caractere", wwdubbel:"Parola aparține deja altui cont", wwklaar:"Parola pentru {a} a fost schimbată", wwterug:"{a} folosește din nou parola implicită", wwadminvraag:"Schimbi parola administratorului. Dacă o pierzi, singura cale înapoi este un punct de restaurare sau o copie de rezervă. Continui?", wijzigen:"Modifică", sluiten:"Închide", vbkop:"Curăță datele exemplu", vbuitleg:"O versiune anterioară avea un buton pentru încărcarea unei liste exemplu. Butonul nu mai există, dar ce s-a încărcat cu el este încă acolo. Aici le elimini țintit. Tot ce ai introdus tu rămâne, iar articolele cu stoc sau cu mișcări rămân de asemenea — pe acelea le judeci mai bine singur. Se creează mai întâi un punct de restaurare.", vbgevonden:"{n} articole exemplu", vbblijft:"{n} cu stoc", vbopruimen:"Curăță", vbvraag:"{n} articole exemplu din {afd} vor fi șterse, împreună cu mișcările lor; {m} dintre ele au stoc. Se creează mai întâi un punct de restaurare. De exemplu:", vbklaar:"{n} articole exemplu eliminate", vertalen:"Traducerea descrierilor", vertaaluitleg:"Descrierile articolelor de magazie sunt păstrate în neerlandeză — asta ajunge și în e-mailul de comandă către furnizor. Pe ecran sunt traduse. Cuvintele cunoscute și culorile RAL merg automat; un cuvânt nou este preluat o singură dată și apoi păstrat, pentru toți. Dacă nu reușește, rămâne neerlandeza.", vertalenauto:"Preia automat cuvintele noi", vertalenautosub:"Doar pentru cuvinte pe care aplicația nu le cunoaște încă. Nu se trimite nimic altceva decât acel cuvânt.", vertaaltesten:"Testează traducătorul", vertaaltestbezig:"Se încearcă…", vertaaltestok:"Traducătorul funcționează", vertaaltestfout:"Traducătorul nu este accesibil acum. Aplicația merge mai departe; descrierile necunoscute rămân în neerlandeză.", vertaalaantal:"Preluate sau corectate: {n}", vertaling:"Traducere", vertalingsub:"Poți lăsa gol. Ce scrii aici se aplică fiecărui articol cu aceeași descriere.", uitboeken:"Scădere", inboeken:"Recepție", meer:"Mai mult",
+ voorraad:"Stoc", ov_tabblad:"Exportă raport", ov_uitleg:"Alege un raport, setează filtrele cum vrei și descarcă un fișier Excel. În Excel fiecare coloană are și un buton de filtrare, iar rândul de titlu rămâne pe loc la derulare. Rapoartele pe articole primesc o filă per departament; totalurile merg pe o singură filă.", ov_voorraad:"Stoc acum", ov_bestellen:"De comandat", ov_verbruik:"Consum", ov_merk:"Pe marcă", ov_kleur:"Pe culoare", ov_boekingen:"Toate mișcările", ov_voorraad_uitleg:"Tot ce este pe raft, cu stoc, mărimea ambalajului și câte ambalaje întregi înseamnă. Util ca să vezi unde ai rămas la cutii răzlețe și unde ești la paleti.", ov_bestellen_uitleg:"Doar articolele standard sub minim, cu deficitul și cât trebuie comandat ca să ajungi din nou la maxim — în unități și în ambalaje întregi.", ov_verbruik_uitleg:"Cât a intrat și a ieșit în perioada aleasă, pe articol, cele mai folosite primele. Acesta este raportul care arată unde merită să cumperi mai mult odată.", ov_merk_uitleg:"Totaluri pe marcă: câte articole, cât este pe raft și cât s-a consumat în perioadă.", ov_kleur_uitleg:"Totaluri pe culoare, sau pe categorie în magazie. Arată ce culori se mișcă cel mai repede.", ov_boekingen_uitleg:"Fiecare intrare și ieșire separat, cu dată, oră, cantitate și nivelul de după. Datele brute, pentru calcule proprii.", ov_afdelingen:"Departamente", ov_alleafdelingen:"Toate departamentele", ov_welkoverzicht:"Care raport", ov_filters:"Filtre", ov_resultaat:"Rezultat", ov_alle:"Toate", ov_minaantal:"Cel puțin în stoc", ov_minaantaltip:"De exemplu 20", ov_van:"De la", ov_tot:"Până la", ov_week:"Săptămână", ov_maand:"Lună", ov_kwartaal:"Trimestru", ov_jaar:"An", ov_altijd:"Tot", ov_alleenvoorraad:"Doar ce este în stoc", ov_alleenstandaard:"Doar articole standard", ov_alleenbeweging:"Doar cu mișcare", ov_ookinactief:"Inclusiv articolele nefolosite", ov_regels:"rânduri", ov_tabbladen:"file", ov_voorbeeldsub:"Primele cinci rânduri și cinci coloane; fișierul conține tot.", ov_downloaden:"Descarcă Excel", ov_excelsub:"Fișierul se salvează pe dispozitiv și poate fi trimis pe e-mail de acolo.", ov_klaar:"Raport creat, {n} rânduri", ov_geenregels:"Niciun rând de exportat", ov_misgegaan:"Crearea fișierului a eșuat", ov_code:"Cod articol", ov_ralnaam:"Nume culoare", ov_type:"Tip", ov_glans:"Luciu", ov_eenheid:"Unitate", ov_perverpakking:"Per ambalaj", ov_verpakkingen:"Ambalaje", ov_minimum:"Minim", ov_maximum:"Maxim", ov_tekort:"Deficit", ov_bestellentot:"De comandat", ov_dozenbestellen:"Ambalaje de comandat", ov_standaard:"Standard", ov_barcode:"Cod de bare", ov_laatsteboeking:"Ultima mișcare", ov_ingeboekt:"Intrări", ov_uitgeboekt:"Ieșiri", ov_netto:"Net", ov_boekingen2:"Mișcări", ov_aantalartikelen:"Număr de articole", ov_geenmerk:"(fără marcă)", ov_geenkleur:"(fără culoare)", ov_permerk:"Pe marcă", ov_perkleur:"Pe culoare", ov_datum:"Dată", ov_tijd:"Oră", ov_inuit:"Intrare sau ieșire", ov_aantal:"Cantitate", ov_standna:"Nivel după", ov_dozen:"Cutii", ov_opmerking:"Observație", ov_in:"Intrare", ov_uit:"Ieșire", ja:"Da", nee:"Nu", recht_overzicht:"Export rapoarte", rechtuit_overzicht:"Creează rapoarte Excel ale stocului", wwkop:"Parole", wwuitleg:"Parolele implicite se află în fișierul însuși, deci oricine deschide pagina le poate citi. Dacă setezi aici o parolă proprie, aceasta există doar în baza voastră de date, iar cea implicită nu mai funcționează pentru acel cont. Atenție: un dispozitiv nou care nu s-a conectat niciodată cunoaște doar parolele implicite — doar așa poți porni un aparat. Dacă pierzi parola de administrator, singura cale înapoi este un punct de restaurare sau o copie de rezervă.", wweigen:"parolă proprie", wwvast:"implicită", wwnieuw:"Parolă nouă", wwnieuwtip:"Minim 4 caractere", wwtoon:"Arată parolele", wwverberg:"Ascunde parolele", wwleeg:"Introdu o parolă", wwkort:"Minim 4 caractere", wwdubbel:"Parola aparține deja altui cont", wwklaar:"Parola pentru {a} a fost schimbată", wwterug:"{a} folosește din nou parola implicită", wwadminvraag:"Schimbi parola administratorului. Dacă o pierzi, singura cale înapoi este un punct de restaurare sau o copie de rezervă. Continui?", wijzigen:"Modifică", sluiten:"Închide", vbkop:"Curăță datele exemplu", vbuitleg:"O versiune anterioară avea un buton pentru încărcarea unei liste exemplu. Butonul nu mai există, dar ce s-a încărcat cu el este încă acolo. Aici le elimini țintit. Tot ce ai introdus tu rămâne, iar articolele cu stoc sau cu mișcări rămân de asemenea — pe acelea le judeci mai bine singur. Se creează mai întâi un punct de restaurare.", vbgevonden:"{n} articole exemplu", vbblijft:"{n} cu stoc", vbopruimen:"Curăță", vbvraag:"{n} articole exemplu din {afd} vor fi șterse, împreună cu mișcările lor; {m} dintre ele au stoc. Se creează mai întâi un punct de restaurare. De exemplu:", vbklaar:"{n} articole exemplu eliminate", vertalen:"Traducerea descrierilor", vertaaluitleg:"Descrierile articolelor de magazie sunt păstrate în neerlandeză — asta ajunge și în e-mailul de comandă către furnizor. Pe ecran sunt traduse. Cuvintele cunoscute și culorile RAL merg automat; un cuvânt nou este preluat o singură dată și apoi păstrat, pentru toți. Dacă nu reușește, rămâne neerlandeza.", vertalenauto:"Preia automat cuvintele noi", vertalenautosub:"Doar pentru cuvinte pe care aplicația nu le cunoaște încă. Nu se trimite nimic altceva decât acel cuvânt.", vertaaltesten:"Testează traducătorul", vertaaltestbezig:"Se încearcă…", vertaaltestok:"Traducătorul funcționează", vertaaltestfout:"Traducătorul nu este accesibil acum. Aplicația merge mai departe; descrierile necunoscute rămân în neerlandeză.", vertaalaantal:"Preluate sau corectate: {n}", vertaling:"Traducere", vertalingsub:"Poți lăsa gol. Ce scrii aici se aplică fiecărui articol cu aceeași descriere.", uitboeken:"Scădere", inboeken:"Recepție", meer:"Mai mult", filter_merk:"Marcă", filter_kleur:"Culoare", filter_glans:"Luciu", filter_wis:"Șterge", checkafgehandeld:"Finalizate", his_uitleg:"Tot ce a intrat și a ieșit în acest departament, cele mai noi primele. Apasă pe un rând ca să mergi la articol. Deasupra fiecărei zile vezi cât a intrat și cât a ieșit în ziua aceea.", his_alles:"Toate", his_in:"Intrări", his_uit:"Ieșiri", his_vandaag:"Astăzi", his_gisteren:"Ieri", his_niets:"Încă nicio mișcare", his_meer:"Arată încă {n} mișcări mai vechi", inb_heel:"Ambalaje întregi", inb_los:"Cantitate liberă", inb_aantaleenheid:"Cantitate în {e}", inb_lostip:"De exemplu 7,5", ge_in:"Recepționat", ge_uit:"Scăzut", ge_nu:"Acum în stoc:", nc_kies:"Alege…", nc_anders:"Altceva, scriu eu", nc_terug:"Alege totuși din listă", nc_kleuren:"Culori pe care le ai deja:", recht_bulk:"Modifică mai multe odată", rechtuit_bulk:"Modifică furnizorul, marca, tipul sau seria mai multor articole odată", bulk_kop:"Modifică mai multe odată", bulk_uitleg:"Când ceva se schimbă pentru un grup întreg de articole — de exemplu alt furnizor pentru o marcă — modifici aici dintr-o dată, nu articol cu articol. Alege mai întâi ce articole sunt vizate, verifică numărul, apoi modifică un câmp. Stocul, mișcările și istoricul nu sunt atinse niciodată, iar mai întâi se creează un punct de restaurare.", bulk_wie:"Care articole", bulk_wat:"Ce modifici", bulk_raakt:"Aceasta vizează {n} articole", bulk_veld_lev:"Furnizor", bulk_veld_merk:"Marcă", bulk_veld_type:"Tip", bulk_veld_serie:"Serie", bulk_naar:"Nou {veld}", bulk_naartip:"Scrie sau alege valoarea nouă", bulk_doorvoeren:"Aplică", bulk_vulin:"Introdu mai întâi valoarea nouă", bulk_kieslev:"Alege mai întâi un furnizor de redenumit", bulk_nietsteveranderen:"Acolo nu s-ar schimba nimic", bulk_vraag:"La {n} articole {veld} devine \u201E{naar}\u201D. Mai întâi se creează un punct de restaurare. De exemplu:", bulk_klaar:"{n} articole modificate", bulk_veilig:"Stocul, mișcările și istoricul rămân neatinse. Mai întâi se creează un punct de restaurare.", bulk_hernoemkop:"Furnizorul se numește altfel acum?", bulk_hernoemsub:"Folosește asta când firma însăși își schimbă numele. Atunci \u201E{oud}\u201D este redenumit peste tot, în toate departamentele, iar adresa de e-mail pentru comenzi se mută odată cu el.", bulk_hernoemen:"Redenumește furnizorul", bulk_hernoemvraag:"\u201E{oud}\u201D devine \u201E{naar}\u201D peste tot, la {n} articole din toate departamentele.", bulk_mailmee:"Adresa de e-mail pentru comenzi ({m}) se mută odată cu el.", bulk_hernoemklaar:"Furnizor redenumit la {n} articole", boekenknop:"Înregistrează", recht_historie:"Vezi istoricul", rechtuit_historie:"Vezi fila Istoric cu toate mișcările",
  instellingen:"Setări", inhuis:"În stoc", coatings:"vopsele",
  zoek:"Caută, de ex. axalta ral9005",
 
@@ -1383,6 +1443,9 @@ const TYPENAAM={
    "Polyurethaan":"Poliuretan","Blanke lak":"Lac transparent"}
 };
 const huidigeTaal=()=>(bestand.instellingen&&bestand.instellingen.taal)||"nl";
+/* Voor datums en tijden: de landcode die bij de gekozen taal hoort. */
+const TAALCODES={nl:"nl-NL",en:"en-GB",hu:"hu-HU",ro:"ro-RO"};
+const taalCode=()=>TAALCODES[huidigeTaal()]||"nl-NL";
 /* De RAL-kleurnamen in de andere talen. Engels is de officiële RAL Classic-naam;
    Hongaars en Roemeens zijn vertalingen daarvan, geen officiële RAL-lijst.
    Vorm: nummer:engels|hongaars|roemeens, gescheiden door een puntkomma. */
@@ -1886,7 +1949,7 @@ const kgTekst=(g,a)=>gramNaarKg(g)+" "+(a?artEenheid(a,g):eenheidBij(g));
    localStorage. Dan werkt de app gewoon door, alleen zonder bewaren.
    ============================================================ */
 const SLEUTEL="geuzevoorraad_v2";
-const VERSIE="2026-12-11 · v103";
+const VERSIE="2026-12-16 · v107";
 
 /* ============================================================
    AFDELINGEN — poedercoating en natlak hebben elk een eigen voorraad
@@ -2018,7 +2081,7 @@ const ACCOUNTS=["Admin","Kantoor","Poedercoating","Natlak","Magazijn"];
 /* Wat je per account aan en uit kunt zetten, in de volgorde van het scherm. */
 const RECHTEN=[
   "boeken","nieuw","bewerken","inkoop","barcodetypen","verwijderen",
-  "bestellen","checknieuw","checkweg","backup","herstel","overzicht"
+  "bestellen","checknieuw","checkweg","backup","herstel","overzicht","historie","bulk"
 ];
 
 const accountVan=g=>(g||gebruiker||{}).naam||"";
@@ -2050,6 +2113,10 @@ function standaardRecht(recht,naam){
     case "backup":       return !afdeling;
     case "herstel":      return false;
     case "overzicht":    return kantoor;
+    // Historie staat voor iedereen aan; de beheerder kan hem per account uitzetten.
+    case "historie":     return true;
+    // Meerdere artikelen tegelijk wijzigen: kantoor en de beheerder.
+    case "bulk":         return kantoor;
   }
   return false;
 }
@@ -2208,6 +2275,7 @@ function rechtenVak(){
   const eigen=(bh.rechten||{})[account]||{};
   return `
     ${wachtwoordVak()}
+    ${bulkVak()}
     ${voorbeeldVak()}
     ${vertaalVak()}
     <h4 class="opschrift" style="margin-bottom:8px">${t("rechten")}${infoBij("rechtenuitleg")}</h4>
@@ -2498,7 +2566,9 @@ const artikelenOpCode=c=>{
   return actief.length?actief:alle;
 };
 const artikelOpCode=c=>artikelenOpCode(c)[0];
-const tijdNl=d=>new Date(d).toLocaleString("nl-NL",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+/* Datum en tijd volgen de gekozen taal; stond eerder vast op Nederlands,
+   waardoor een Engelse of Hongaarse gebruiker "16 dec" te zien kreeg. */
+const tijdNl=d=>new Date(d).toLocaleString(taalCode(),{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
 // Kleur en naam komen altijd vers uit de RAL-tabel, zodat coatings die zijn
 // aangemaakt toen de tabel nog korter was vanzelf hun juiste kleur krijgen.
 const kleurnaamVan=a=>{ const i=a&&ralInfo(a.kleur); return i?i.naam:((a&&a.kleurnaam)||""); };
@@ -2558,7 +2628,7 @@ const historie=id=>db.mutaties.filter(m=>m.artikelId===id)
    8. SCHERMBEHEER
    ============================================================ */
 const staat={scherm:"voorraad",artikelId:null,boekId:null,zoek:"",
-  richting:"uit",nieuwArtikel:true,nieuweSoort:"topcoat",herinnering:null,onbekendeCode:"",keuzeCode:"",keuzeZoek:"",voorstelBarcode:"",boekModus:"",
+  richting:"uit",nieuwArtikel:true,nieuweSoort:"topcoat",onbekendeCode:"",keuzeCode:"",keuzeZoek:"",voorstelBarcode:"",boekModus:"",
   boekModus:"uit",scanBarcode:false,nieuwForm:{},inboekZoek:"",inboekArtikelId:null,
   lijstWeg:false,backupWeg:false,bestelLev:null,
   bevestig:null,info:null,kopies:null,kopiesBezig:false,toonWw:false,rechtAccount:"Kantoor",
@@ -2567,7 +2637,20 @@ const staat={scherm:"voorraad",artikelId:null,boekId:null,zoek:"",
       van:"",tot:"",alleenVoorraad:false,alleenStandaard:false,alleenBeweging:true,ookInactief:false},
   vraagId:null,vraagNieuw:false,vraagBewerk:false,berichtTab:"vragen",vraagForm:null,
   scanDoel:"",scanArtikelId:null,artikelForm:{},
-  uitScan:false,uitZoek:""};
+  uitScan:false,uitZoek:"",
+  // Filters naast de zoekbalk; gelden op voorraad, uitboeken en inboeken samen.
+  filters:{merk:"",kleur:"",glans:""},
+  // Welke velden van een nieuwe coating je zelf aan het typen bent
+  nieuwVrij:{},
+  // Meerdere artikelen tegelijk wijzigen
+  bulk:{afd:["poeder"],afdGezet:false,merk:"",lev:"",kleur:"",glans:"",cat:"",
+        ookInactief:false,veld:"lev",naar:""},
+  // Het tabblad Historie
+  hisZoek:"",hisRichting:"alles",hisAantal:60,
+  // Inboeken: hele verpakkingen of een los aantal
+  inbLos:false,
+  // Het vinkje na een boeking
+  gelukt:null};
 
 function menu(){
   const m=[
@@ -2575,6 +2658,7 @@ function menu(){
     {k:"uitboeken",l:t("uitboeken"),kort:t("uitboeken"),i:"boeken"},
     {k:"inboeken",l:t("inboeken"),kort:t("inboeken"),i:"labels"}
   ];
+  if(mag("historie")) m.push({k:"historie",l:t("historie"),kort:t("historie"),i:"klok"});
   m.push({k:"berichten",l:t("berichten"),kort:t("berichten"),i:"bericht"});
   return m;
 }
@@ -2763,27 +2847,27 @@ function tekenScherm(){
   document.body.classList.toggle("gesplitst",gesplitst);
   document.body.classList.toggle("detail-open",open);
 
-  // Na uitboeken de herinnering aan de materiaallijst tonen.
-  const ov=document.getElementById("overlay"), h=staat.herinnering;
+  /* Na een boeking een kort vinkje als bevestiging: je ziet dat het gelukt is
+     en wat er geboekt is, zonder dat je iets hoeft weg te klikken. */
+  const ov=document.getElementById("overlay"), g=staat.gelukt;
   const bm=staat.bestelLev!==null&&staat.bestelLev!==undefined;
   const bv=!!staat.bevestig;
-  ov.className=(h||bm||bv)?"aan":"";
+  ov.className=(g||bm||bv)?"aan":"";
   if(bv){ ov.innerHTML=bevestigVenster(); return; }
   if(bm){ ov.innerHTML=bestelMailVenster(); return; }
-  ov.innerHTML=h?`<div class="herinnering" role="alertdialog">
-      <div class="teken">!</div>
-      <h2>${t("nietvergeten")}</h2>
-      <div class="wat"><b>${gramNaarKg(h.gram)} ${esc(h.eenheid||eenheid())}</b> ${esc(h.coating)}</div>
-      <p>${t("nietvergetensub")}</p>
-      <button class="knop lime breed" onclick="app.sluitHerinnering()">${t("afgevinkt")}</button>
-      ${magScannen()?`<button class="knop rand breed" style="margin-top:8px"
-        onclick="app.sluitHerinnering();app.opnieuwScannen()">${t("afgevinktvolgende")}</button>`:""}
+  ov.innerHTML=g?`<div class="gelukt" role="status" onclick="app.sluitGelukt()">
+      <div class="vinkbol">${ico("vink")}</div>
+      <h2>${g.uit?t("ge_uit"):t("ge_in")}</h2>
+      <div class="wat"><b>${g.uit?"−":"+"}${gramNaarKg(g.gram)} ${esc(g.eenheid||eenheid())}</b> ${esc(g.coating)}</div>
+      <p class="klein flauw">${t("ge_nu")} ${esc(g.rest)}</p>
     </div>`:"";
 
   const s={voorraad:schermVoorraad,uitboeken:schermUitboeken,inboeken:schermInboeken,
-    berichten:schermBerichten,instellingen:schermInstellingen};
+    historie:schermHistorie,berichten:schermBerichten,instellingen:schermInstellingen};
   // Kantoor mag alleen kijken; boeken en toevoegen zijn niet bereikbaar.
   if(!magBoeken()&&["uitboeken","inboeken"].includes(staat.scherm)) staat.scherm="voorraad";
+  // Historie kan de beheerder per account uitzetten.
+  if(!mag("historie")&&staat.scherm==="historie") staat.scherm="voorraad";
   document.getElementById("scherm").innerHTML=(s[staat.scherm]||schermVoorraad)();
   if(staat.scherm==="uitboeken"){
     // Camera alleen als je op scannen staat en er niets openstaat.
@@ -3739,10 +3823,13 @@ const magOverzicht=()=>!!gebruiker&&mag("overzicht");
 function overzichtTab(){
   const f=ovFilter(), mag3=ovAfdelingen().some(s=>s==="magazijn");
   const bladen=ovBladen(), aantal=ovRegels(bladen);
+  /* De waarde die we opslaan blijft Nederlands (dat gaat ook zo naar de
+     leverancier), maar op het scherm tonen we de vertaalde naam. */
+  const toonWaarde=(veld,w)=>veld==="cat"?(catNaam(w)||w):w;
   const keuze=(veld,waarden,leeg)=>`
     <select onchange="app.zetOv('${veld}',this.value)">
       <option value="">${esc(leeg)}</option>
-      ${waarden.map(w=>`<option value="${esc(w)}" ${f[veld]===w?"selected":""}>${esc(w)}</option>`).join("")}
+      ${waarden.map(w=>`<option value="${esc(w)}" ${f[veld]===w?"selected":""}>${esc(toonWaarde(veld,w))}</option>`).join("")}
     </select>`;
   const schakel=(veld,tekst)=>`
     <div class="rechtrij">
@@ -3869,7 +3956,7 @@ function schermBerichten(){
       <button class="${tab==="vragen"?"actief":""}" onclick="app.zetBerichtTab('vragen')">
         ${t("vragen")}${nNieuw?` <span class="telbol">${nNieuw}</span>`:""}</button>
       <button class="${tab==="historie"?"actief":""}" onclick="app.zetBerichtTab('historie')">
-        ${t("historie")}</button>
+        ${t("checkafgehandeld")}</button>
       <button class="${tab==="bestellen"?"actief":""}" onclick="app.zetBerichtTab('bestellen')">
         ${t("tebestellenkop")}${nBestelNieuw?` <span class="telbol">${nBestelNieuw}</span>`:""}</button>
       ${magOverzicht()?`<button class="${tab==="overzicht"?"actief":""}" onclick="app.zetBerichtTab('overzicht')">
@@ -3887,7 +3974,7 @@ function schermBerichten(){
   if(tab==="historie"){
     const oud=(db.historie||[]).slice().sort((a,b)=>(b.gearchiveerdOp||0)-(a.gearchiveerdOp||0));
     return `<div class="tweepaneel"><section class="paneel scroll" style="grid-column:1/-1">
-      <div class="paneelkop"><h2>${t("historie")}${infoBij("historieuitleg")}</h2><span class="pil">${oud.length}</span>${taalKiezer()}</div>
+      <div class="paneelkop"><h2>${t("checkafgehandeld")}${infoBij("historieuitleg")}</h2><span class="pil">${oud.length}</span>${taalKiezer()}</div>
       <div class="paneelbody vast">${kop}${infoTekst("historieuitleg")}</div>
       <div class="paneelbody strak">
         ${oud.length?oud.map(v=>`<div class="rij zonderstip dof">
@@ -5004,9 +5091,9 @@ const datumNl=d=>{
   }
   const p=s.split("-");
   if(p.length!==3) return String(d||"");
-  const m=["januari","februari","maart","april","mei","juni","juli","augustus",
-           "september","oktober","november","december"];
-  return Number(p[2])+" "+(m[Number(p[1])-1]||p[1])+" "+p[0];
+  const d2=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));
+  if(!isNaN(d2)) return d2.toLocaleDateString(taalCode(),{day:"numeric",month:"long",year:"numeric"});
+  return String(d||"");
 };
 
 function startSync(){
@@ -5082,6 +5169,96 @@ function taalKiezer(){
     </select>`;
 }
 
+/* ============================================================
+   Tabblad Historie: alle in- en uitboekingen van deze afdeling
+   onder elkaar, nieuwste bovenaan, per dag gegroepeerd.
+   ============================================================ */
+const hisDag=d=>new Date(d).toISOString().slice(0,10);
+function dagKop(sleutel){
+  const vandaag=hisDag(Date.now());
+  const gisteren=hisDag(Date.now()-86400000);
+  if(sleutel===vandaag)  return t("his_vandaag");
+  if(sleutel===gisteren) return t("his_gisteren");
+  return new Date(sleutel+"T12:00:00").toLocaleDateString(taalCode(),
+    {weekday:"short",day:"numeric",month:"long"});
+}
+/** De boekingen die nu op het scherm horen, na zoeken en filteren. */
+function historieRegels(){
+  const z=(staat.hisZoek||"").trim().toLowerCase();
+  const r=staat.hisRichting;
+  return (db.mutaties||[]).filter(m=>{
+    if(r==="in"&&m.gram<=0) return false;
+    if(r==="uit"&&m.gram>=0) return false;
+    const a=artikel(m.artikelId);
+    if(!a) return false;
+    if(!pastBijFilter(a)) return false;
+    if(!z) return true;
+    return pastBijZoek(a,z)||String(m.opmerking||"").toLowerCase().indexOf(z)>=0;
+  }).sort((x,y)=>new Date(y.datum)-new Date(x.datum));
+}
+function zoekHistorie(w){ staat.hisZoek=w; staat.hisAantal=60; tekenDeel("hislijst",historieLijst); }
+function zetHisRichting(r){ staat.hisRichting=r; staat.hisAantal=60; teken(); }
+function meerHistorie(){ staat.hisAantal+=120; tekenDeel("hislijst",historieLijst); }
+
+function historieLijst(){
+  const alle=historieRegels();
+  if(!alle.length) return `<div class="niets">${t("his_niets")}</div>`;
+  const tonen=alle.slice(0,staat.hisAantal);
+  let uit="", dag="";
+  tonen.forEach(m=>{
+    const d=hisDag(m.datum);
+    if(d!==dag){
+      dag=d;
+      const vanDie=alle.filter(x=>hisDag(x.datum)===d);
+      const inD=vanDie.filter(x=>x.gram>0).reduce((s,x)=>s+x.gram,0);
+      const uitD=vanDie.filter(x=>x.gram<0).reduce((s,x)=>s+x.gram,0);
+      uit+=`<div class="hisdag"><span class="opschrift">${esc(dagKop(d))}</span>
+        <span class="klein flauw">${inD?"+"+gramNaarKg(inD):""}${inD&&uitD?" · ":""}${uitD?gramNaarKg(uitD):""}</span></div>`;
+    }
+    const a=artikel(m.artikelId);
+    const corr=m.type==="CORRECTIE";
+    uit+=`<div class="rij" onclick="app.ga('voorraad',{artikelId:${a.id}})">
+      ${isMagazijn()?magIcoon(a):`<span class="stip" style="background:${esc(kleurVan(a))}"></span>`}
+      <span style="min-width:0"><b>${esc(hoofdregel(a))}</b>
+        <span class="klein flauw">${esc(bijregel(a))}</span>
+        ${m.opmerking?`<span class="klein flauw" style="display:block">${esc(m.opmerking)}</span>`:""}</span>
+      <span style="text-align:right">
+        <span class="getal groot" style="white-space:nowrap;color:${corr?"var(--tekstFlauw)":m.gram<0?"var(--rood)":"var(--limeTekst)"}">
+          ${m.gram>0?"+":""}${gramNaarKg(m.gram)}
+          <span class="klein flauw" style="font-weight:500">${esc(artEenheid(a,a.voorraadGram))}</span></span>
+        <span class="klein flauw" style="display:block">${esc(hisTijd(m.datum))}${
+          m.dozen?" · "+m.dozen+" "+verpakking(m.dozen):""}</span></span>
+    </div>`;
+  });
+  if(alle.length>tonen.length)
+    uit+=`<div style="padding:14px 18px"><button class="knop rand breed" onclick="app.meerHistorie()">
+      ${t("his_meer").replace("{n}",alle.length-tonen.length)}</button></div>`;
+  return uit;
+}
+const hisTijd=d=>new Date(d).toLocaleTimeString(taalCode(),{hour:"2-digit",minute:"2-digit"});
+
+function schermHistorie(){
+  const alle=historieRegels();
+  const r=staat.hisRichting;
+  return `<div class="tweepaneel"><section class="paneel scroll" style="grid-column:1/-1">
+    <div class="paneelkop"><h2>${t("historie")}${infoBij("his_uitleg")}</h2>
+      <span class="pil">${alle.length}</span>${taalKiezer()}</div>
+    <div class="paneelbody vast">
+      ${infoTekst("his_uitleg")}
+      <div class="richting opKaart" style="margin-bottom:10px">
+        <button class="${r==="alles"?"actief":""}" onclick="app.zetHisRichting('alles')">${t("his_alles")}</button>
+        <button class="${r==="in"?"actief":""}" onclick="app.zetHisRichting('in')">${t("his_in")}</button>
+        <button class="${r==="uit"?"actief":""}" onclick="app.zetHisRichting('uit')">${t("his_uit")}</button>
+      </div>
+    </div>
+    <div class="zoek">${ico("zoek")}
+      <input id="hZoek" placeholder="${isMagazijn()?t("zoekmagazijn"):t("zoek")}" value="${esc(staat.hisZoek||"")}"
+             oninput="app.zoekHistorie(this.value)"></div>
+    ${filterBalk()}
+    <div class="paneelbody strak"><div id="hislijst">${historieLijst()}</div></div>
+  </section></div>`;
+}
+
 function schermVoorraad(){
   if(!db.artikelen.length) return startScherm();
   return `<div class="tweepaneel">
@@ -5093,6 +5270,7 @@ function schermVoorraad(){
       <div class="zoek">${ico("zoek")}
         <input placeholder="${isMagazijn()?t("zoekmagazijn"):t("zoek")}" value="${esc(staat.zoek)}"
                oninput="app.zoekIn(this.value)"></div>
+      ${filterBalk()}
       <div class="paneelbody strak"><div id="lijstrijen">${groepen().map(blokVan).join("")}</div></div>
       ${isMagazijn()?"":`<div class="limekaart">
         <div class="kop2"><h3>${t("totaalinhuis")}</h3>
@@ -5166,16 +5344,370 @@ function pastBijZoek(a,vraag){
   });
 }
 
+/* ---- Filteren naast de zoekbalk ----------------------------------------
+   Drie keuzelijstjes: merk, kleur en glansgraad. Ze gelden op voorraad,
+   uitboeken en inboeken tegelijk, zodat je ze één keer zet en daarna overal
+   dezelfde selectie ziet. Alleen bij poedercoating en natlak: magazijnartikelen
+   hebben geen kleur of glansgraad. */
+const FILTERVELDEN=["merk","kleur","glans"];
+function filterAan(){ return !isMagazijn()&&FILTERVELDEN.some(v=>staat.filters[v]); }
+function filterWaarden(veld){
+  const op={};
+  db.artikelen.forEach(a=>{
+    if(!a.actief) return;
+    const w=veld==="glans"?(a.glans===""||a.glans===null||a.glans===undefined?"":String(a.glans)):String(a[veld]||"");
+    if(w) op[w]=true;
+  });
+  const lijst=Object.keys(op);
+  return veld==="glans"
+    ? lijst.sort((x,y)=>Number(x)-Number(y))
+    : lijst.sort((x,y)=>x.localeCompare(y,undefined,{numeric:true}));
+}
+function pastBijFilter(a){
+  if(isMagazijn()) return true;
+  const f=staat.filters;
+  if(f.merk&&String(a.merk||"")!==f.merk) return false;
+  if(f.kleur&&String(a.kleur||"")!==f.kleur) return false;
+  if(f.glans&&String(a.glans===null||a.glans===undefined?"":a.glans)!==f.glans) return false;
+  return true;
+}
+/** Zoeken en filteren in één: elk scherm gebruikt deze. */
+function pastBijAlles(a,z){
+  if(!pastBijFilter(a)) return false;
+  return !z||pastBijZoek(a,z);
+}
+function filterLabel(veld,w){ return veld==="glans"?w+" GU":w; }
+function filterBalk(){
+  if(isMagazijn()) return "";
+  const f=staat.filters;
+  const vak=veld=>{
+    const waarden=filterWaarden(veld);
+    if(!waarden.length) return "";
+    const gekozen=f[veld]&&waarden.indexOf(f[veld])<0?f[veld]:f[veld];
+    return `<select class="filterkeuze ${gekozen?"gezet":""}" aria-label="${t(veld)}"
+      onchange="app.zetFilter('${veld}',this.value)">
+      <option value=""${gekozen?"":" selected"}>${t("filter_"+veld)}</option>
+      ${waarden.map(w=>`<option value="${esc(w)}"${gekozen===w?" selected":""}>${esc(filterLabel(veld,w))}</option>`).join("")}
+    </select>`;
+  };
+  const vakken=FILTERVELDEN.map(vak).join("");
+  if(!vakken) return "";
+  return `<div class="filterbalk">${vakken}
+    ${filterAan()?`<button class="filterwis" onclick="app.wisFilters()">${t("filter_wis")}</button>`:""}
+  </div>`;
+}
+/* ============================================================
+   Meerdere artikelen tegelijk wijzigen
+   Je kiest eerst wie je raakt (afdelingen + filters), ziet hoeveel dat er
+   zijn, en past daarna één veld aan. Voorraad, boekingen en historie blijven
+   altijd buiten schot; er gaat eerst een herstelpunt in.
+   ============================================================ */
+const BULKVELDEN=["lev","merk","type","serie"];
+const BULKKOLOM={lev:"leverancier",merk:"merk",type:"type",serie:"serie"};
+function bulkFilter(){
+  const b=staat.bulk;
+  if(!b.afdGezet && staat.afdeling && b.afd.join()!==staat.afdeling) b.afd=[staat.afdeling];
+  return b;
+}
+/** Alle artikelen die binnen de gekozen afdelingen en filters vallen. */
+function bulkTreffers(){
+  const b=bulkFilter(), uit=[];
+  b.afd.forEach(afd=>{
+    if(!bestand.afdelingen[afd]) return;
+    inAfdeling(afd,d=>{
+      (d.artikelen||[]).forEach(a=>{
+        if(!a.actief&&!b.ookInactief) return;
+        if(b.merk&&String(a.merk||"")!==b.merk) return;
+        if(b.lev&&String(a.leverancier||"")!==b.lev) return;
+        if(b.kleur&&String(a.kleur||"")!==b.kleur) return;
+        if(b.glans!==""&&String(a.glans===null||a.glans===undefined?"":a.glans)!==b.glans) return;
+        if(b.cat&&String(a.categorie||"")!==b.cat) return;
+        uit.push({afd:afd,a:a});
+      });
+    });
+  });
+  return uit;
+}
+/** De waarden die in de gekozen afdelingen voorkomen, voor de keuzelijstjes. */
+function bulkWaarden(veld){
+  const b=bulkFilter(), op={};
+  b.afd.forEach(afd=>{
+    if(!bestand.afdelingen[afd]) return;
+    inAfdeling(afd,d=>{
+      (d.artikelen||[]).forEach(a=>{
+        if(!a.actief&&!b.ookInactief) return;
+        const w=veld==="glans"
+          ? (a.glans===null||a.glans===undefined||a.glans===""?"":String(a.glans))
+          : String(a[veld]||"").trim();
+        if(w) op[w]=true;
+      });
+    });
+  });
+  const l=Object.keys(op);
+  return veld==="glans"?l.sort((x,y)=>Number(x)-Number(y)):l.sort((x,y)=>x.localeCompare(y,undefined,{numeric:true}));
+}
+function zetBulk(veld,waarde){
+  const b=staat.bulk;
+  if(veld==="afd"){
+    b.afdGezet=true;
+    const i=b.afd.indexOf(waarde);
+    if(i>=0){ if(b.afd.length>1) b.afd.splice(i,1); } else b.afd.push(waarde);
+    // Filters die in de nieuwe selectie niet meer bestaan, vallen weg.
+    ["merk","lev","kleur","cat"].forEach(v=>{
+      const kolom=v==="lev"?"leverancier":v==="cat"?"categorie":v;
+      if(b[v]&&bulkWaarden(kolom).indexOf(b[v])<0) b[v]="";
+    });
+    if(b.glans!==""&&bulkWaarden("glans").indexOf(b.glans)<0) b.glans="";
+  } else b[veld]=waarde;
+  teken();
+}
+function zetBulkAlleAfd(){
+  const b=staat.bulk;
+  const mijn=Object.keys(AFDELINGEN).filter(x=>!gebruiker||gebruiker.afdelingen.indexOf(x)>=0);
+  b.afdGezet=true;
+  b.afd=mijn.every(x=>b.afd.indexOf(x)>=0)
+    ? [mijn.indexOf(staat.afdeling)>=0?staat.afdeling:mijn[0]] : mijn.slice();
+  teken();
+}
+function wisBulkFilters(){
+  Object.assign(staat.bulk,{merk:"",lev:"",kleur:"",glans:"",cat:""});
+  teken();
+}
+
+/** Doorvoeren. Eerst een herstelpunt, dan alleen het gekozen veld. */
+function pasBulkToe(){
+  if(!mag("bulk")) return toast(t("alleenadmin"));
+  const b=staat.bulk;
+  const naar=String(b.naar||"").trim();
+  const kolom=BULKKOLOM[b.veld];
+  if(!kolom) return;
+  if(!naar) return toast(t("bulk_vulin"));
+  const treffers=bulkTreffers().filter(x=>String(x.a[kolom]||"").trim()!==naar);
+  if(!treffers.length) return toast(t("bulk_nietsteveranderen"));
+  const namen=treffers.slice(0,3).map(x=>hoofdregelVan(x.afd,x.a)).join(", ")+(treffers.length>3?"…":"");
+  vraagBevestiging(
+    t("bulk_vraag").replace("{n}",treffers.length).replace("{veld}",t("bulk_veld_"+b.veld).toLowerCase())
+      .replace("{naar}",naar)+" "+namen,
+    t("bulk_doorvoeren"),
+    async ()=>{
+      try{ await schrijfKopie("voor-wijziging","",0); }catch(e){}
+      const nu=Date.now();
+      treffers.forEach(x=>{ x.a[kolom]=naar; x.a.gewijzigd=nu; });
+      opslaan(); teken();
+      toast(t("bulk_klaar").replace("{n}",treffers.length));
+    });
+}
+/** De naam van een artikel, ook als het in een andere afdeling staat. */
+function hoofdregelVan(afd,a){ return inAfdeling(afd,()=>hoofdregel(a)); }
+
+/** Het blok in de instellingen. */
+function bulkVak(){
+  if(!mag("bulk")) return "";
+  const b=bulkFilter();
+  const mijn=Object.keys(AFDELINGEN).filter(x=>!gebruiker||gebruiker.afdelingen.indexOf(x)>=0);
+  const allesAan=mijn.every(x=>b.afd.indexOf(x)>=0);
+  const alleenMag=b.afd.length===1&&b.afd[0]==="magazijn";
+  const treffers=bulkTreffers();
+  const kolom=BULKKOLOM[b.veld];
+  const raakt=treffers.filter(x=>String(x.a[kolom]||"").trim()!==String(b.naar||"").trim());
+  const keuze=(veld,kolomnaam,label)=>{
+    const w=bulkWaarden(kolomnaam);
+    if(!w.length) return "";
+    return `<label class="veld"><span>${label}</span>
+      <select onchange="app.zetBulk('${veld}',this.value)">
+        <option value=""${b[veld]?"":" selected"}>${t("ov_alle")}</option>
+        ${w.map(o=>`<option value="${esc(o)}"${b[veld]===o?" selected":""}>${esc(
+          kolomnaam==="glans"?o+" GU":kolomnaam==="categorie"?(catNaam(o)||o):o)}</option>`).join("")}
+      </select></label>`;
+  };
+  const naarLijst=bulkWaarden(kolom);
+  return `
+    <h4 class="opschrift" style="margin-bottom:8px">${t("bulk_kop")}${infoBij("bulk_uitleg")}</h4>
+    ${infoTekst("bulk_uitleg")}
+    <div class="vak" style="margin-bottom:22px">
+      <div class="opschrift" style="margin-bottom:8px">${t("bulk_wie")}</div>
+      <div class="accountkiezer" style="flex-wrap:wrap;margin-bottom:12px">
+        ${mijn.map(x=>`<button class="${b.afd.indexOf(x)>=0?"actief":""}"
+          onclick="app.zetBulk('afd','${x}')">${esc(AFDELINGEN[x].naam)}</button>`).join("")}
+        ${mijn.length>1?`<button class="${allesAan?"actief":""}"
+          onclick="app.zetBulkAlleAfd()">${t("ov_alleafdelingen")}</button>`:""}
+      </div>
+      <div class="raster2">
+        ${keuze("merk","merk",t("merk"))}
+        ${keuze("lev","leverancier",t("leverancier"))}
+        ${alleenMag?keuze("cat","categorie",t("categorie")):keuze("kleur","kleur",t("kleur"))}
+        ${alleenMag?"":keuze("glans","glans",t("glansgu"))}
+      </div>
+      <div class="melding info" style="margin:4px 0 14px">
+        <b>${t("bulk_raakt").replace("{n}",treffers.length)}</b>
+        ${treffers.length?`<br><span class="klein flauw">${
+          esc(treffers.slice(0,6).map(x=>hoofdregelVan(x.afd,x.a)).join(" · "))}${treffers.length>6?" …":""}</span>`:""}
+      </div>
+
+      <div class="opschrift" style="margin-bottom:8px">${t("bulk_wat")}</div>
+      <div class="accountkiezer" style="flex-wrap:wrap;margin-bottom:12px">
+        ${BULKVELDEN.map(v=>`<button class="${b.veld===v?"actief":""}"
+          onclick="app.zetBulk('veld','${v}')">${t("bulk_veld_"+v)}</button>`).join("")}
+      </div>
+      <label class="veld"><span>${t("bulk_naar").replace("{veld}",t("bulk_veld_"+b.veld).toLowerCase())}</span>
+        <input id="bulkNaar" list="bulknaar" placeholder="${t("bulk_naartip")}" value="${esc(b.naar||"")}"
+               oninput="app.leesBulkNaar(this.value)"></label>
+      <datalist id="bulknaar">${naarLijst.map(o=>`<option value="${esc(o)}">`).join("")}</datalist>
+
+      <button id="instelBulkKnop" class="knop ${raakt.length?"lime":"rand"} breed" ${raakt.length?"":"disabled"}
+        onclick="app.pasBulkToe()">${t("bulk_doorvoeren")}${raakt.length?" ("+raakt.length+")":""}</button>
+      <div class="klein flauw" style="margin-top:8px">${t("bulk_veilig")}</div>
+      ${(b.veld==="lev"&&b.lev)?`
+      <div class="melding info" style="margin:14px 0 0">
+        <b>${t("bulk_hernoemkop")}</b><br>
+        <span class="klein">${t("bulk_hernoemsub").replace("{oud}",esc(b.lev))}</span>
+        <button class="knop rand breed" style="margin-top:10px" onclick="app.hernoemLeverancier()">
+          ${t("bulk_hernoemen")}</button>
+      </div>`:""}
+    </div>`;
+}
+/* Tijdens het typen meteen laten zien hoeveel artikelen er echt veranderen,
+   zonder het hele scherm opnieuw te tekenen (dan verlies je de cursor). */
+/* Een leverancier die van naam verandert: overal hernoemen, en het
+   bestelmailadres mee laten verhuizen. Anders staat je bestelmail ineens
+   zonder adres. */
+function hernoemLeverancier(){
+  if(!mag("bulk")) return toast(t("alleenadmin"));
+  const oud=String(staat.bulk.lev||"").trim();
+  const naar=String(staat.bulk.naar||"").trim();
+  if(!oud) return toast(t("bulk_kieslev"));
+  if(!naar) return toast(t("bulk_vulin"));
+  if(oud===naar) return toast(t("bulk_nietsteveranderen"));
+  // Alle afdelingen, niet alleen de gefilterde: een naam verandert overal.
+  const raak=[];
+  Object.keys(bestand.afdelingen).forEach(afd=>{
+    inAfdeling(afd,d=>{
+      (d.artikelen||[]).forEach(a=>{ if(String(a.leverancier||"").trim()===oud) raak.push(a); });
+    });
+  });
+  const mails=levMails();
+  const oudSl=sleutelVeilig(oud), naarSl=sleutelVeilig(naar);
+  const adres=mails[oudSl]||mails[oud]||"";
+  vraagBevestiging(
+    t("bulk_hernoemvraag").replace("{oud}",oud).replace("{naar}",naar).replace("{n}",raak.length)
+      +(adres?" "+t("bulk_mailmee").replace("{m}",adres):""),
+    t("bulk_hernoemen"),
+    async ()=>{
+      try{ await schrijfKopie("voor-hernoemen","",0); }catch(e){}
+      const nu=Date.now();
+      raak.forEach(a=>{ a.leverancier=naar; a.gewijzigd=nu; });
+      if(adres){
+        mails[naarSl]=adres;
+        beheerGewijzigd("levMail",naarSl);
+        if(mails[oudSl]!==undefined){ delete mails[oudSl]; beheerGewijzigd("levMail",oudSl); }
+        if(mails[oud]!==undefined){ delete mails[oud]; beheerGewijzigd("levMail",sleutelVeilig(oud)); }
+      }
+      staat.bulk.lev=naar; staat.bulk.naar="";
+      opslaan(); teken();
+      toast(t("bulk_hernoemklaar").replace("{n}",raak.length));
+    });
+}
+
+function leesBulkNaar(w){
+  staat.bulk.naar=w;
+  const kolom=BULKKOLOM[staat.bulk.veld];
+  const n=String(w||"").trim()
+    ? bulkTreffers().filter(x=>String(x.a[kolom]||"").trim()!==String(w).trim()).length : 0;
+  const k=document.getElementById("instelBulkKnop");
+  if(!k) return;
+  k.textContent=t("bulk_doorvoeren")+(n?" ("+n+")":"");
+  k.disabled=!n;
+  k.className="knop "+(n?"lime":"rand")+" breed";
+}
+
+function zetFilter(veld,waarde){ staat.filters[veld]=waarde||""; teken(); }
+/** Inboeken: wisselen tussen hele verpakkingen en een los aantal. */
+function wisselInbLos(los){ bewaarInboekForm(); staat.inbLos=!!los; teken(); }
+
+/* ---- Nieuwe coating invullen zonder te typen --------------------------
+   Merk, type, glansgraad, leverancier en serie kies je uit wat er al in
+   staat. Komt er iets nieuws, dan kies je "anders" en typ je het alsnog.
+   De kleur blijft een invoerveld — daar komt juist steeds iets nieuws bij —
+   maar de kleuren die je al hebt staan er als knopjes onder. */
+function kiesLijst(veld){
+  const uit=new Set();
+  const voeg=w=>{ w=String(w==null?"":w).trim(); if(w) uit.add(w); };
+  if(veld==="merk"){
+    db.artikelen.forEach(a=>{ if(a.actief) voeg(a.merk); });
+    (MERKEN_PER[staat.afdeling]||[]).forEach(voeg);
+  }
+  else if(veld==="type") typenLijst().forEach(voeg);
+  else if(veld==="lev")  leveranciers().forEach(voeg);
+  else if(veld==="serie") seriesLijst().forEach(voeg);
+  else if(veld==="glans") filterWaarden("glans").forEach(voeg);
+  const lijst=[...uit];
+  return veld==="glans" ? lijst.sort((x,y)=>Number(x)-Number(y))
+                        : lijst.sort((x,y)=>x.localeCompare(y,undefined,{numeric:true}));
+}
+/** Staat dit veld op zelf typen? Ook als de bewaarde waarde niet in de lijst staat. */
+function veldVrij(veld,waarde){
+  if(staat.nieuwVrij&&staat.nieuwVrij[veld]) return true;
+  const w=String(waarde==null?"":waarde).trim();
+  return !!w&&kiesLijst(veld).indexOf(w)<0;
+}
+function kiesVeld(veld,id,label,waarde,tip,extra){
+  const lijst=kiesLijst(veld);
+  const w=String(waarde==null?"":waarde).trim();
+  if(!lijst.length||veldVrij(veld,w))
+    return `<label class="veld"><span>${label}</span>
+      <input id="${id}" ${extra||""} placeholder="${esc(tip||"")}" value="${esc(w)}">
+      ${lijst.length?`<button type="button" class="kiesterug" onclick="app.kiesUitLijst('${veld}')">${t("nc_terug")}</button>`:""}
+    </label>`;
+  return `<label class="veld"><span>${label}</span>
+    <select onchange="app.kiesWaarde('${veld}','${id}',this.value)">
+      <option value=""${w?"":" selected"}>${t("nc_kies")}</option>
+      ${lijst.map(o=>`<option value="${esc(o)}"${o===w?" selected":""}>${esc(veld==="glans"?o+" GU":o)}</option>`).join("")}
+      <option value="__anders">${t("nc_anders")}</option>
+    </select>
+    <input id="${id}" type="hidden" value="${esc(w)}">
+  </label>`;
+}
+function kiesWaarde(veld,id,waarde){
+  bewaarInboekForm();
+  if(waarde==="__anders"){
+    staat.nieuwVrij=staat.nieuwVrij||{};
+    staat.nieuwVrij[veld]=true;
+    staat.nieuwForm[VELDSLEUTEL[veld]||veld]="";
+  }else{
+    staat.nieuwForm[VELDSLEUTEL[veld]||veld]=waarde;
+  }
+  teken();
+}
+function kiesUitLijst(veld){
+  bewaarInboekForm();
+  staat.nieuwVrij=staat.nieuwVrij||{};
+  staat.nieuwVrij[veld]=false;
+  staat.nieuwForm[VELDSLEUTEL[veld]||veld]="";
+  teken();
+}
+const VELDSLEUTEL={merk:"merk",type:"type",lev:"lev",serie:"serie",glans:"glans"};
+/** De kleuren die al in deze afdeling gebruikt worden, meest recent eerst. */
+function kleurKnoppen(){
+  const gezien=[], op={};
+  (db.mutaties||[]).slice().sort((x,y)=>new Date(y.datum)-new Date(x.datum)).forEach(m=>{
+    const a=artikel(m.artikelId);
+    if(a&&a.kleur&&!op[a.kleur]){ op[a.kleur]=1; gezien.push(a); }
+  });
+  db.artikelen.forEach(a=>{ if(a.actief&&a.kleur&&!op[a.kleur]){ op[a.kleur]=1; gezien.push(a); } });
+  return gezien.slice(0,8);
+}
+function vulKleur(k){ bewaarInboekForm(); staat.nieuwForm.kleur=k; teken(); }
+function wisFilters(){ FILTERVELDEN.forEach(v=>staat.filters[v]=""); teken(); }
+
 function blokVan(soort){
   const z=staat.zoek.trim().toLowerCase();
   const items=db.artikelen.filter(a=>{
     if(groepVan(a)!==soort) return false;
-    if(!z) return true;
-    return pastBijZoek(a,z);
+    return pastBijAlles(a,z);
   }).sort((x,y)=>hoofdregel(x).localeCompare(hoofdregel(y)));
-  // Tijdens het zoeken laten we lege groepen weg: je wilt de treffers zien,
-  // niet de kopjes waar niets onder staat.
-  if(z&&!items.length) return "";
+  // Tijdens het zoeken of filteren laten we lege groepen weg: je wilt de
+  // treffers zien, niet de kopjes waar niets onder staat.
+  if((z||filterAan())&&!items.length) return "";
   const kg=items.reduce((s,a)=>s+a.voorraadGram,0);
 
   return `<div class="groep"><span class="opschrift">${esc(groepNaam(soort))}</span>
@@ -5225,16 +5757,18 @@ function voorraadDetail(){
   <div class="detailkop">
     <button class="knop rand alleenmobiel" aria-label="Terug" onclick="app.kiesArtikel(null)">${ico("terug")}</button>
     <div class="titelblok">
-      <div class="opschrift">${esc(labelCode(a))} · ${esc(soortNaam(a.soort))}</div>
+      <div class="opschrift">${esc(labelCode(a))} · ${esc(
+        isMagazijn()?(catNaam(a.categorie)||t("categorie")):soortNaam(a.soort))}</div>
       <h2>${esc(titel(a))}</h2>
       <div class="spec">
-        <span class="merkje lime">${esc(soortNaam(a.soort))}</span>
+        <span class="merkje lime">${esc(
+          isMagazijn()?(catNaam(a.categorie)||t("categorie")):soortNaam(a.soort))}</span>
         <span class="merkje neutraal">${esc(a.merk)}</span>
         <span class="merkje neutraal">${esc(typeNaam(a.type))}</span>
         ${a.glans?`<span class="merkje neutraal">${esc(glansNaam(a.glans))}</span>`:""}
       </div>
     </div>
-    <button class="knop lime nietBoeken" onclick="app.ga('uitboeken',{boekId:${a.id}})">Boeken</button>
+    <button class="knop lime nietBoeken" onclick="app.ga('uitboeken',{boekId:${a.id}})">${t("boekenknop")}</button>
   </div>
 
   <div class="artikelbalk">
@@ -5377,6 +5911,12 @@ function regelHistorie(m){
       <span class="bedrag" style="color:${m.gram<0?"var(--rood)":"var(--limeTekst)"}">${m.gram>0?"+":""}${gramNaarKg(m.gram)} ${eenheid()}</span>
       <span class="klein flauw">${gramNaarKg(m.restGramNa)}</span>
     </div></div>`;
+}
+
+/** Eén onderdeel opnieuw tekenen; valt terug op het hele scherm als het er niet is. */
+function tekenDeel(id,maak){
+  const doel=document.getElementById(id);
+  if(doel) doel.innerHTML=maak(); else teken();
 }
 
 function zoekIn(w){
@@ -5532,9 +6072,10 @@ function schermUitboeken(){
           ${magScannen()?`<button class="${scanaan?"actief":""}" onclick="app.zetUitScan(true)">${ico("boeken")}${t("scannen")}</button>`:""}
         </div>
         ${!scanaan?`
-          <div class="zoek" style="margin:0 0 12px">${ico("zoek")}
+          <div class="zoek" style="margin:0 0 8px">${ico("zoek")}
             <input id="uZoek" placeholder="${isMagazijn()?t("zoekmagazijn"):t("zoek")}" value="${esc(staat.uitZoek||"")}"
                    oninput="app.zoekUitboek(this.value)"></div>
+          ${filterBalk()}
           <div id="uitboeklijst" class="kieslijst" style="max-height:none">${uitboekOpties()}</div>
         `:(scannerBezig()?`
           <div class="gepauzeerd">
@@ -5557,7 +6098,7 @@ function schermUitboeken(){
 /** De lijst om handmatig uit te boeken, gefilterd op de zoekterm. */
 function uitboekOpties(){
   const z=(staat.uitZoek||"").trim().toLowerCase();
-  const lijst=db.artikelen.filter(a=>a.actief).filter(a=>pastBijZoek(a,z))
+  const lijst=db.artikelen.filter(a=>a.actief).filter(a=>pastBijAlles(a,z))
     .sort((x,y)=>(groepVan(x)===groepVan(y)?0:groepVan(x)<groepVan(y)?-1:1)||hoofdregel(x).localeCompare(hoofdregel(y)));
   if(!lijst.length) return `<div class="niets">${t("geenresultaat")}</div>`;
   return lijst.map(a=>`
@@ -5765,18 +6306,21 @@ function bevestigBoeking(){
   try{
     boek(staat.boekId,uit?"UIT":"IN",uit?-g:g,{});
     const a=artikel(staat.boekId);
-    if(uit&&!isMagazijn()){
-      // De materiaallijst hoort bij het coatingwerk; in het magazijn bestaat die niet.
-      staat.herinnering={gram:g,eenheid:artEenheid(a,g),coating:titel(a)};
-    }else if(uit){
-      toast("−"+gramNaarKg(g)+" "+artEenheid(a,g)+" "+t("geboekt"));
-      Object.assign(staat,{boekId:null,boekModus:"",onbekendeCode:"",keuzeCode:""});
-    }
-    else toast("+"+gramNaarKg(g)+" "+artEenheid(artikel(staat.boekId),g)+" "+t("ingeboekt"));
+    toonGelukt(a,g,uit);
+    if(uit) Object.assign(staat,{boekId:null,boekModus:"",onbekendeCode:"",keuzeCode:""});
     teken();
   }catch(e){ toast(e.message); }
 }
-function sluitHerinnering(){ staat.herinnering=null; teken(); }
+/* Het vinkje verdwijnt vanzelf; aantikken kan ook. Een nieuwe boeking zet de
+   teller opnieuw, zodat snel achter elkaar boeken geen venster laat hangen. */
+let geluktTimer=null;
+function toonGelukt(a,gram,uit){
+  staat.gelukt={gram:gram,uit:!!uit,eenheid:artEenheid(a,gram),
+    coating:titel(a),rest:kgTekst(a.voorraadGram,a)};
+  clearTimeout(geluktTimer);
+  geluktTimer=setTimeout(()=>{ staat.gelukt=null; teken(); },1800);
+}
+function sluitGelukt(){ clearTimeout(geluktTimer); staat.gelukt=null; teken(); }
 
 /* -------- camera --------
    Het videovenster wordt bij elke hertekening opnieuw opgebouwd. De camerastroom
@@ -6111,21 +6655,22 @@ function schermInboeken(){
                 `<button class="${staat.nieuweSoort===k?"actief":""}" onclick="app.zetSoort('${k}')">${esc(soortNaam(k))}</button>`).join("")}
             </div></label>
           <div class="raster2">
-            <label class="veld"><span>${t("merk")}</span>
-              <input id="nMerk" list="merken" placeholder="${staat.afdeling==="natlak"?"International":"Ganzlin"}" value="${esc(f.merk||"")}"></label>
-            <label class="veld"><span>${t("typecoating")}</span>
-              <input id="nType" list="typen" placeholder="Polyester" value="${esc(f.type||"")}"></label>
-            <label class="veld"><span>${t("leverancier")}</span>
-              <input id="nLev" list="leveranciers" placeholder="Axalta" value="${esc(f.lev||"")}"></label>
-            <label class="veld"><span>${t("serie")}</span>
-              <input id="nSerie" list="series" placeholder="${t("serietip")}" value="${esc(f.serie||"")}"></label>
+            ${kiesVeld("merk","nMerk",t("merk"),f.merk,staat.afdeling==="natlak"?"International":"Ganzlin",'list="merken"')}
+            ${kiesVeld("type","nType",t("typecoating"),f.type,"Polyester",'list="typen"')}
+            ${kiesVeld("lev","nLev",t("leverancier"),f.lev,"Axalta",'list="leveranciers"')}
+            ${kiesVeld("serie","nSerie",t("serie"),f.serie,t("serietip"),'list="series"')}
             <label class="veld"><span>${t("artikelnummer")}</span>
               <input id="nArtnr" list="artnrs" placeholder="${t("artnrtip")}" value="${esc(f.artnr||"")}"></label>
-            <label class="veld"><span>${t("kleur")}</span>
-              <input id="nKleur" placeholder="RAL 7036" value="${esc(f.kleur||"")}" oninput="app.toonKleur(this.value)"></label>
-            <label class="veld"><span>${t("glansgu")}${infoBij("guuitleg")}</span>
-              <input id="nGlans" type="text" inputmode="decimal" placeholder="72" value="${esc(f.glans||"")}"></label>
+            ${kiesVeld("glans","nGlans",t("glansgu")+infoBij("guuitleg"),f.glans,"72",'type="text" inputmode="decimal"')}
           </div>
+          <label class="veld"><span>${t("kleur")}</span>
+            <input id="nKleur" placeholder="RAL 7036" value="${esc(f.kleur||"")}" oninput="app.toonKleur(this.value)"></label>
+          ${kleurKnoppen().length?`<div class="kleurknoppen">
+            <span class="klein flauw">${t("nc_kleuren")}</span>
+            ${kleurKnoppen().map(a=>`<button type="button" class="kleurknop ${String(f.kleur||"")===a.kleur?"actief":""}"
+              onclick="app.vulKleur('${esc(a.kleur)}')">
+              <span class="stip s" style="background:${esc(kleurVan(a))}"></span>${esc(a.kleur)}</button>`).join("")}
+          </div>`:""}
           <div id="kleurHint" class="melding info" style="display:none"></div>
           ${infoTekst("guuitleg")}
           ${grensBlok(f)}
@@ -6136,19 +6681,30 @@ function schermInboeken(){
             ${ico("boeken")}${t("barcodescannen")}</button>
           ${infoTekst("barcodehulp")}`:""}
         `)):`
-          <div class="zoek" style="margin:0 0 12px">${ico("zoek")}
+          <div class="zoek" style="margin:0 0 8px">${ico("zoek")}
             <input id="bZoek" placeholder="${isMagazijn()?t("zoekmagazijn"):t("zoek")}" value="${esc(staat.inboekZoek||"")}"
                    oninput="app.zoekInboek(this.value)"></div>
+          ${filterBalk()}
           <div id="inboeklijst" class="kieslijst">${inboekOpties()}</div>
         `}
 
         ${staat.scanBarcode&&magScannen()?"":`
+        ${nieuw?"":`<div class="richting opKaart" style="margin-bottom:10px">
+          <button class="${staat.inbLos?"":"actief"}" onclick="app.wisselInbLos(false)">${t("inb_heel")}</button>
+          <button class="${staat.inbLos?"actief":""}" onclick="app.wisselInbLos(true)">${t("inb_los")}</button>
+        </div>`}
+        ${(!nieuw&&staat.inbLos)?`
+        <label class="veld"><span>${t("inb_aantaleenheid").replace("{e}",eenheid())}</span>
+          <input id="nLos" type="text" inputmode="decimal" placeholder="${t("inb_lostip")}"
+                 value="${esc(f.los||"")}"></label>
+        `:`
         <div class="raster2">
           <label class="veld"><span>${isMagazijn()?t("aantalperverpakking"):staat.afdeling==="natlak"?t("literperbus"):t("aantalkiloperdoos")}</span>
             <input id="nKg" type="text" inputmode="decimal" value="${esc(f.kg||(isMagazijn()?"1":staat.afdeling==="natlak"?"5":"20"))}"></label>
           <label class="veld"><span>${isMagazijn()?t("aantalverpakkingen"):staat.afdeling==="natlak"?t("aantalbussen"):t("aantaldozen")}</span>
             <input id="nAantal" type="number" min="1" max="99" value="${esc(f.aantal||"1")}"></label>
         </div>
+        `}
 
         <button class="knop lime breed" onclick="app.verwerk()">
           ${nieuw?t("toevoegeninboeken"):t("voorraadbijboeken")}</button>`}
@@ -6197,7 +6753,7 @@ function wisselNieuwStandaard(){ bewaarInboekForm(); teken(); }
 
 function inboekOpties(){
   const z=(staat.inboekZoek||"").trim().toLowerCase();
-  const lijst=db.artikelen.filter(a=>a.actief).filter(a=>pastBijZoek(a,z))
+  const lijst=db.artikelen.filter(a=>a.actief).filter(a=>pastBijAlles(a,z))
     .sort((x,y)=>(groepVan(x)===groepVan(y)?0:groepVan(x)<groepVan(y)?-1:1)||hoofdregel(x).localeCompare(hoofdregel(y)));
   if(!lijst.length) return `<div class="niets">${t("geenresultaat")}</div>`;
   return lijst.map(a=>`
@@ -6212,7 +6768,7 @@ function inboekOpties(){
  *  artikel. Bij een hele levering tik je zo door. */
 function terugNaarInboeken(){
   ga("inboeken",{inboekArtikelId:null,inboekZoek:"",nieuwArtikel:false,
-    nieuwForm:{},voorstelBarcode:"",scanBarcode:false,scanDoel:""});
+    nieuwForm:{},nieuwVrij:{},voorstelBarcode:"",scanBarcode:false,scanDoel:""});
 }
 
 function zoekInboek(w){
@@ -6233,7 +6789,7 @@ function bewaarInboekForm(){
   const f=staat.nieuwForm;
   const paren={merk:"nMerk",type:"nType",kleur:"nKleur",glans:"nGlans",soort:"nSoort",lev:"nLev",
     serie:"nSerie",artnr:"nArtnr",icoon:"nIcoon",min:"nMin",max:"nMax",standaard:"nStandaard",
-    barcode:"nBarcode",kg:"nKg",aantal:"nAantal"};
+    barcode:"nBarcode",kg:"nKg",aantal:"nAantal",los:"nLos"};
   for(const s in paren){
     const e=document.getElementById(paren[s]);
     // Alleen overnemen wat er nu echt op het scherm staat; tijdens het scannen
@@ -6309,10 +6865,15 @@ function toonKleur(ruw,doelId){
 function verwerk(){
   if(grendel()) return;
   const el=id=>document.getElementById(id);
-  const gram=kgNaarGram(el("nKg").value);
-  if(gram<=0) return toast(isMagazijn()?t("kieseerst"):t("vulkilo"));
-  const aantal=Math.max(1,Math.min(99,+el("nAantal").value||1));
-  const totaal=gram*aantal;
+  /* Twee manieren om in te boeken bij een bestaande coating: hele verpakkingen
+     (kilo per doos x aantal dozen) of gewoon een los aantal kilo, zoals bij
+     uitboeken. Bij een nieuwe coating moet de verpakkingsgrootte wel bekend
+     zijn, dus daar blijft het bij hele verpakkingen. */
+  const los=!!el("nLos");
+  const gram=kgNaarGram(los?el("nLos").value:el("nKg").value);
+  if(gram<=0) return toast(los?t("kieseerst"):isMagazijn()?t("kieseerst"):t("vulkilo"));
+  const aantal=los?0:Math.max(1,Math.min(99,+el("nAantal").value||1));
+  const totaal=los?gram:gram*aantal;
 
 
   // Nieuw magazijnartikel: andere velden, hele aantallen.
@@ -6396,15 +6957,16 @@ function verwerk(){
     db.artikelen.push(a);
     boek(a.id,"IN",totaal,{dozen:aantal});
     staat.nieuwForm={}; staat.voorstelBarcode="";
-    toast(soortNaam(soort)+" — "+kgTekst(totaal,a));
+    toonGelukt(a,totaal,false);
     terugNaarInboeken();
   }else{
     // Bestaande coating: alleen bijboeken.
     const a=artikel(staat.inboekArtikelId);
     if(!a) return toast(isMagazijn()?t("kiesartikel"):t("kiescoating"));
-    if(gram!==a.standaardGram) a.standaardGram=gram;
+    // Alleen bij hele verpakkingen zegt dit iets over de verpakkingsgrootte.
+    if(!los&&gram!==a.standaardGram) a.standaardGram=gram;
     boek(a.id,"IN",totaal,{dozen:aantal});
-    toast(kgTekst(totaal,a)+" "+t("bijgeboekt"));
+    toonGelukt(a,totaal,false);
     terugNaarInboeken();
   }
 }
@@ -6595,12 +7157,15 @@ function verbergLijstUitnodiging(){ staat.lijstWeg=true; teken(); }
 const app={ga,thema,zetTaal,zetScannen,laadOpnieuw,wisselWachtwoord,wisselInfo,
   zetVertalen,testVertaler,zetWachtwoord,herstelWachtwoord,wisselWwRij,wisselWwZien,
   zetOv,zetOvSoort,zetOvAlleAfd,zetOvPeriode,leesOvVeld,haalOverzicht,
+  zetFilter,wisFilters,zoekHistorie,zetHisRichting,meerHistorie,wisselInbLos,
+  kiesWaarde,kiesUitLijst,vulKleur,
+  zetBulk,zetBulkAlleAfd,wisBulkFilters,leesBulkNaar,pasBulkToe,hernoemLeverancier,
   zetRecht,herstelRechten,kiesRechtAccount,bevestigJa,bevestigNee,ruimVoorbeeldOp,zetKeuzeZoek,kleurErbij,toonBarcodeHint,
   haalKopieLijst,zetKopieTerug,verbergBackupBalk,
   toonBestelMail,sluitBestelMail,kopieerBestelling,openBestelMail,verbergLijstUitnodiging,kiesIcoon,vraagMeldingRecht,zetGeluid,nieuweVraag,plaatsReactie,wisselVraagStatus,
   voegLaagToe,verwijderLaag,bestelLaag,genoegLaag,bewerkVraag,bewaarBewerking,stopBewerking,
   verwijderVraag,kiesVraag,zetVraagNieuw,zetBerichtTab,logIn,logUit,zetAfdeling,testSync,bewaarSyncVelden,zetSyncSoort,scanVoorBarcode,stopBarcodeScan,scanVoorArtikel,stopArtikelScan,ontkoppelBarcode,wisselStandaard,zoekInboek,kiesInboek,zoekIn,kiesArtikel,kiesBoek,slaArtikelOp,verwijderArtikel,
-  zetRichting,kiesModus,telOp,zoekUitboek,zetUitScan,werkBoekingBij,bevestigBoeking,sluitHerinnering,zoekCode,
+  zetRichting,kiesModus,telOp,zoekUitboek,zetUitScan,werkBoekingBij,bevestigBoeking,sluitGelukt,zoekCode,
   wisselLamp,zetZoom,herstartCamera,naarUitboeken,nieuwMetBarcode,opnieuwScannen,
   zetNieuw,zetSoort,wisselNieuwStandaard,toonKleur,verwerk,
   exporteer,importeer};
